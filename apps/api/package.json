@@ -1,0 +1,18 @@
+{
+  "name": "@suils/api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hostable HTTP API that renders Suils avatars from a custom seed.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "sharp": "^0.34.5"
+  }
+}

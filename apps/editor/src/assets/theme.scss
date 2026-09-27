@@ -1,0 +1,64 @@
+/* Suils editor — gaming/HUD theme. Dark is the default; light applies via
+ * [data-theme="light"] on the <html> element (toggled in the header). */
+:root {
+  --bg: #07090d;
+  --surface: #0a0e14;
+  --elev: #131a24;
+  --border: #1f2a38;
+  --hi: #e8f0f2;
+  --muted: #8b98a9;
+  --subtle: #5c6878;
+  --green: #3dd68c;
+  --violet: #3dd68c; /* legacy alias used for selection rings */
+  --acc: #3dd68c;
+  --ink: #06130b;
+  --grad: #3dd68c;
+  --cyan: #4dd8ff;
+  --gold: #ffc94d;
+  --magenta: #ff5c7a;
+  --glow: rgba(61, 214, 140, 0.45);
+  --glow-soft: rgba(61, 214, 140, 0.16);
+  --disp: 'Orbitron Variable', 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Rajdhani', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --arcade: 'Press Start 2P', ui-monospace, monospace;
+  --code: 'Chakra Petch', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme='light'] {
+  --bg: #eef2f6;
+  --surface: #f6f9fc;
+  --elev: #ffffff;
+  --border: #c9d5e0;
+  --hi: #0d1219;
+  --muted: #4a5766;
+  --subtle: #7a8794;
+  --acc: #0e8c58;
+  --glow: rgba(14, 140, 88, 0.28);
+  --glow-soft: rgba(14, 140, 88, 0.1);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--hi);
+  font-family: var(--body);
+  font-weight: 500;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}

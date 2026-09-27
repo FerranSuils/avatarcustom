@@ -1,134 +1,119 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
 import useMainStore from '@/stores/main';
-import getRandomOptions from '@/utils/getRandomOptions';
-import availableStyles from '@/config/styles';
-import getApiUrl from '@/utils/getApiUrl';
-import { computed, ref } from 'vue';
-import { useFullscreen } from '@vueuse/core';
+import { useTheme } from '@/composables/useTheme';
 
-const { t } = useI18n();
 const store = useMainStore();
-const show = ref(false);
-const { isFullscreen, enter } = useFullscreen();
+const { theme, toggle } = useTheme();
 
-const styleMeta = computed(() => {
-  const meta = availableStyles[store.selectedStyleName].style.meta();
-
-  return {
-    title: meta.source().name(),
-    source: meta.source().url(),
-    creator: meta.creator().name(),
-    homepage: meta.creator().url(),
-    license: {
-      name: meta.license().name(),
-      url: meta.license().url(),
-    },
-  };
-});
-
-function onShuffle() {
-  store.selectedStyleOptions = getRandomOptions(
-    availableStyles[store.selectedStyleName].options,
-  );
-}
-
-async function onDownload() {
-  show.value = true;
-
-  const apiUrl = getApiUrl(
-    store.selectedStyleName,
-    store.selectedStyleOptions,
-    'png',
-  );
-
-  const response = await fetch(apiUrl);
-  const blob = await response.blob();
-  const file = URL.createObjectURL(blob);
-  const timestamp = new Date().getTime();
-
-  const link = document.createElement('a');
-  link.href = file;
-  link.download = `${store.selectedStyleName}-${timestamp}.png`;
-  link.target = '_blank';
-  link.click();
-  link.remove();
-
-  URL.revokeObjectURL(file);
-}
-
-function onFullscreen() {
-  enter();
-}
+// Served by the gateway at the site root (see docker/web.Dockerfile). Bound
+// dynamically so Vite doesn't try to resolve it as a build-time asset.
+const logoUrl = '/logo.png';
 </script>
 
 <template>
-  <Dialog
-    v-model:visible="show"
-    modal
-    :draggable="false"
-    :header="t('downloadStarted')"
-    :style="{ maxWidth: '400px' }"
-  >
-    <p class="header-dialog-text">{{ t('downloadStartedDescription') }}</p>
-    <p
-      v-if="styleMeta?.license?.name !== 'CC0 1.0'"
-      class="header-dialog-text"
-      v-html="
-        t('downloadStartedDescriptionLicense', {
-          title: styleMeta?.title,
-          source: styleMeta?.source,
-          creator: styleMeta?.creator,
-          homepage: styleMeta?.homepage,
-          licenseName: styleMeta?.license?.name,
-          licenseUrl: styleMeta?.license?.url,
-        })
-      "
-    ></p>
-  </Dialog>
+  <header class="header">
+    <a class="brand" href="/" aria-label="Suils">
+      <img class="brand-img" :src="logoUrl" alt="Suils" />
+      <span class="brand-sub">CHARACTER CREATOR</span>
+    </a>
 
-  <div class="header">
     <div class="header-actions">
-      <Button
-        icon="pi pi-sparkles"
-        severity="secondary"
-        rounded
-        :aria-label="t('shuffle')"
-        @click="onShuffle"
-      />
-      <Button
-        v-if="!isFullscreen"
-        icon="pi pi-window-maximize"
-        severity="secondary"
-        rounded
-        :aria-label="t('shuffle')"
-        @click="onFullscreen"
-      />
+      <button
+        class="btn btn-icon"
+        :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+        @click="toggle"
+      >
+        {{ theme === 'dark' ? '🌙' : '☀️' }}
+      </button>
+      <button class="btn btn-secondary" @click="store.shuffleSeed()">
+        <span aria-hidden="true">⟳</span> Random
+      </button>
+      <button class="btn btn-primary" @click="store.downloadPng()">↓ Save .png</button>
     </div>
-    <Button
-      rounded
-      severity="secondary"
-      :label="t('save')"
-      @click="onDownload"
-    />
-  </div>
+  </header>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
 .header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding-top: 16px;
+  height: 64px;
+  padding: 0 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
 
-  &-actions {
-    display: flex;
-    gap: 8px;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+
+  &-img {
+    height: 28px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 0 10px var(--glow-soft));
   }
+  &-sub {
+    font-family: var(--arcade);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+}
 
-  &-dialog-text {
-    text-align: center;
-    font-size: 14px;
-    margin: 16px 12px;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: 8px 2px 8px 2px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  color: var(--hi);
+  transition: 0.15s;
+}
+.btn-icon {
+  padding: 0;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  font-size: 15px;
+  background: var(--elev);
+  border-color: var(--border);
+  border-radius: 8px;
+  &:hover {
+    border-color: var(--acc);
+  }
+}
+.btn-secondary {
+  background: var(--elev);
+  border-color: var(--border);
+  &:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 14px var(--glow-soft);
+  }
+}
+.btn-primary {
+  background: var(--grad);
+  color: var(--ink);
+  box-shadow: 0 0 18px var(--glow);
+  &:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
   }
 }
 </style>

@@ -1,66 +1,50 @@
-import type { ConfigStyleCollection } from '@/types';
-import { Style } from '@dicebear/core';
-import getSchemaOptions from '@/utils/getSchemaOptions';
+/**
+ * Suils avatar styles for the editor.
+ *
+ * Every style is an API-only Suils style: it has no bundled definition and no
+ * per-component option schema, so it is rendered as an <img> pointing at the
+ * Suils HTTP API ({@link API_BASE}). Driven purely by a seed (+ optional size
+ * and background colour).
+ */
 
-import adventurerDef from '@dicebear/styles/adventurer.json';
-import adventurerNeutralDef from '@dicebear/styles/adventurer-neutral.json';
-import avataaars from '@dicebear/styles/avataaars.json';
-import avataaarsNeutralDef from '@dicebear/styles/avataaars-neutral.json';
-import bigEarsDef from '@dicebear/styles/big-ears.json';
-import bigEarsNeutralDef from '@dicebear/styles/big-ears-neutral.json';
-import bigSmileDef from '@dicebear/styles/big-smile.json';
-import botttsDef from '@dicebear/styles/bottts.json';
-import botttsNeutralDef from '@dicebear/styles/bottts-neutral.json';
-import croodlesDef from '@dicebear/styles/croodles.json';
-import croodlesNeutralDef from '@dicebear/styles/croodles-neutral.json';
-import dylanDef from '@dicebear/styles/dylan.json';
-import funEmojiDef from '@dicebear/styles/fun-emoji.json';
-import loreleiDef from '@dicebear/styles/lorelei.json';
-import loreleiNeutralDef from '@dicebear/styles/lorelei-neutral.json';
-import micahDef from '@dicebear/styles/micah.json';
-import mininavsDef from '@dicebear/styles/miniavs.json';
-import notionistsDef from '@dicebear/styles/notionists.json';
-import notionistsNeutralDef from '@dicebear/styles/notionists-neutral.json';
-import openPeepsDef from '@dicebear/styles/open-peeps.json';
-import personasDef from '@dicebear/styles/personas.json';
-import pixelArtDef from '@dicebear/styles/pixel-art.json';
-import pixelArtNeutralDef from '@dicebear/styles/pixel-art-neutral.json';
-import toonHeadDef from '@dicebear/styles/toon-head.json';
+/** Base URL of the Suils avatar HTTP API. */
+export const API_BASE = 'https://avatars.suils.es';
 
-function createStyle(definition: unknown): {
-  style: Style;
-  options: ReturnType<typeof getSchemaOptions>;
-} {
-  const style = new Style(definition);
+/** Every Suils style slug, in catalog order. */
+export const CUSTOM_STYLES = [
+  'suils', 'anime', 'kawaii', 'minimal', 'furry',
+  'pixel', 'robot', 'monster', 'alien', 'zombie', 'skeleton', 'emoji', 'clown',
+  'ninja', 'pirate', 'wizard', 'vampire', 'astronaut', 'cyborg', 'superhero', 'doodle',
+  'blobs', 'orbit', 'mosaic', 'aura',
+  // characters & costumes
+  'viking', 'cowboy', 'samurai', 'steampunk', 'chef', 'punk', 'royal', 'ghost',
+  'knight', 'witch', 'angel', 'devil', 'mermaid', 'genie', 'caveman', 'graduate',
+  'mummy', 'pharaoh', 'medusa', 'scientist', 'detective', 'jester', 'werewolf', 'leprechaun',
+  'sailor', 'gladiator', 'surfer', 'hippie', 'cyclops', 'dragon', 'snowman', 'gnome',
+  'santa', 'elf', 'fairy', 'frankenstein', 'yeti', 'cyberpunk', 'doctor', 'pilot',
+  'firefighter', 'police', 'artist', 'dj', 'biker', 'reaper', 'troll', 'mime', 'monk', 'scarecrow',
+  // professions & sports
+  'baker', 'farmer', 'lumberjack', 'miner', 'nurse', 'teacher', 'judge', 'programmer',
+  'gamer', 'photographer', 'barista', 'bartender', 'fisher', 'gardener', 'florist', 'postman',
+  'plumber', 'mechanic', 'referee', 'lifeguard', 'luchador', 'magician', 'ringmaster', 'rockstar',
+  'rapper', 'cheerleader', 'drummer', 'ballerina', 'bard', 'boxer', 'racer', 'soccer',
+  'basketball', 'skater', 'snowboarder', 'climber', 'cyclist', 'sumo', 'karate', 'scubadiver',
+  // fantasy & mythology
+  'goblin', 'ogre', 'orc', 'dwarf', 'golem', 'slime', 'gremlin', 'phoenix', 'unicorn', 'griffin',
+  'druid', 'zeus', 'poseidon', 'anubis', 'minotaur', 'sphinx', 'valkyrie', 'necromancer',
+  'paladin', 'shaman', 'oracle', 'archer', 'alchemist', 'banshee',
+  // animals
+  'cat', 'dog', 'panda', 'fox', 'penguin', 'owl', 'bear', 'lion', 'tiger', 'koala',
+  'bunny', 'frog', 'monkey', 'sloth', 'hedgehog', 'raccoon', 'pig', 'duck',
+  // seasonal, sci-fi & cryptids
+  'jackolantern', 'gingerbread', 'cupid', 'nutcracker', 'plaguedoctor', 'gargoyle',
+  'mecha', 'android', 'ufo', 'hologram', 'glitch', 'vaporwave',
+  'timetraveler', 'wastelander', 'bountyhunter', 'spacepirate', 'mothman', 'swamp',
+] as const;
 
-  return { style, options: getSchemaOptions(style) };
+export type CustomStyleName = (typeof CUSTOM_STYLES)[number];
+
+/** Returns true when the given style name is a known Suils style. */
+export function isCustomStyle(styleName: string): boolean {
+  return (CUSTOM_STYLES as readonly string[]).includes(styleName);
 }
-
-const availableStyles: ConfigStyleCollection = {
-  adventurer: createStyle(adventurerDef),
-  adventurerNeutral: createStyle(adventurerNeutralDef),
-  avataaars: createStyle(avataaars),
-  avataaarsNeutral: createStyle(avataaarsNeutralDef),
-  bigEars: createStyle(bigEarsDef),
-  bigEarsNeutral: createStyle(bigEarsNeutralDef),
-  bigSmile: createStyle(bigSmileDef),
-  bottts: createStyle(botttsDef),
-  botttsNeutral: createStyle(botttsNeutralDef),
-  croodles: createStyle(croodlesDef),
-  croodlesNeutral: createStyle(croodlesNeutralDef),
-  dylan: createStyle(dylanDef),
-  funEmoji: createStyle(funEmojiDef),
-  lorelei: createStyle(loreleiDef),
-  loreleiNeutral: createStyle(loreleiNeutralDef),
-  micah: createStyle(micahDef),
-  miniavs: createStyle(mininavsDef),
-  notionists: createStyle(notionistsDef),
-  notionistsNeutral: createStyle(notionistsNeutralDef),
-  openPeeps: createStyle(openPeepsDef),
-  personas: createStyle(personasDef),
-  pixelArt: createStyle(pixelArtDef),
-  pixelArtNeutral: createStyle(pixelArtNeutralDef),
-  toonHead: createStyle(toonHeadDef),
-};
-
-export default availableStyles;

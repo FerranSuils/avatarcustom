@@ -1,14 +1,12 @@
 ---
-title: DiceBear – Open Source Avatar Library & API
+title: Suils — Self-Hosted Avatar API
 description: >
-  DiceBear is a free, open source avatar library and avatar API. Generate
-  deterministic SVG profile pictures and user placeholder images via JavaScript
-  library, PHP library, Python library, Rust library, Go library, Dart library,
-  HTTP API, or CLI.
+  Suils is a self-hosted, deterministic avatar API with 175 in-house styles.
+  Turn any seed into the same SVG or raster avatar, from a single URL.
 ---
 
 <script setup>
-import { Palette, Code2, Globe, Terminal, Server, Library, Boxes, Hexagon, Target } from '@lucide/vue';
+import { Globe, Palette, Server, Boxes } from '@lucide/vue';
 import DocsHighlights from '@theme/components/docs/DocsHighlights.vue';
 
 const highlights = [
@@ -16,134 +14,77 @@ const highlights = [
     icon: Globe,
     title: 'HTTP API',
     description:
-      'Use a simple URL to embed avatars in any language or platform without installing anything.',
-    color: '#22c55e',
+      'Embed avatars anywhere with a plain URL — no SDK, no install. Works in every language and platform.',
+    color: '#3dd68c',
     link: '/how-to-use/http-api/',
-  },
-  {
-    icon: Code2,
-    title: 'JS Library',
-    description:
-      'Generate avatars in the browser or Node.js with full TypeScript support. Great for React, Vue, Svelte, and more.',
-    color: '#1689cc',
-    link: '/how-to-use/js-library/',
-  },
-  {
-    icon: Server,
-    title: 'PHP Library',
-    description:
-      'Generate avatars on the server with PHP 8.2+. Identical API to the JS library: same seed, same result.',
-    color: '#8b5cf6',
-    link: '/how-to-use/php-library/',
-  },
-  {
-    icon: Library,
-    title: 'Python Library',
-    description:
-      'Generate avatars on the server with Python 3.10+. Identical API to the JS library: same seed, same result.',
-    color: '#3b82f6',
-    link: '/how-to-use/python-library/',
-  },
-  {
-    icon: Boxes,
-    title: 'Rust Library',
-    description:
-      'Generate avatars on the server with Rust 1.80+. Identical API to the JS library: same seed, same result.',
-    color: '#14b8a6',
-    link: '/how-to-use/rust-library/',
-  },
-  {
-    icon: Hexagon,
-    title: 'Go Library',
-    description:
-      'Generate avatars on the server with Go 1.23+. Identical API to the JS library: same seed, same result.',
-    color: '#00add8',
-    link: '/how-to-use/go-library/',
-  },
-  {
-    icon: Target,
-    title: 'Dart Library',
-    description:
-      'Generate avatars in Dart and Flutter apps with Dart 3.4+. Identical API to the JS library: same seed, same result.',
-    color: '#0175c2',
-    link: '/how-to-use/dart-library/',
-  },
-  {
-    icon: Terminal,
-    title: 'CLI',
-    description:
-      'Perfect for automations and batch exports in multiple image formats directly from the command line.',
-    color: '#f59e0b',
-    link: '/how-to-use/cli/',
   },
   {
     icon: Palette,
     title: 'Editor',
     description:
-      'Use the interactive Editor to browse all avatar styles, customize options, and export avatars without writing any code.',
-    color: '#ec4899',
-    link: 'https://editor.dicebear.com',
+      'Browse all 175 styles, pick a seed and background, and download — no code required.',
+    color: '#2aa36b',
+    link: 'https://avatars.suils.es/editor',
+  },
+  {
+    icon: Server,
+    title: 'Self-hostable',
+    description:
+      'Run the whole stack with one docker compose command. Your infrastructure, your data.',
+    color: '#3dd68c',
+    link: '/guides/host-the-http-api-yourself/',
+  },
+  {
+    icon: Boxes,
+    title: '175 styles',
+    description:
+      'Characters, professions, mythology, animals, sci-fi and abstract patterns — all authored in-house.',
+    color: '#f5c451',
+    link: '/styles/',
   },
 ];
 </script>
 
-# DiceBear: open source avatar library & API
+# What is Suils?
 
-## What is DiceBear?
+Suils turns any string — a username, an email, a user ID — into a unique,
+good‑looking avatar. The **same seed always produces the same avatar**, on every
+device and every request, so it's a perfect default profile picture for users
+who haven't uploaded a photo.
 
-DiceBear generates avatars for your project. The avatar styles cover a range of
-looks, from abstract shapes to designed characters, and the avatars can be used
-in many kinds of applications.
+Everything is served from a single HTTP endpoint. There's nothing to install —
+you build a URL and drop it into an `<img>` tag.
 
-In addition to purely random avatars, you can also create
-[deterministic](https://en.wikipedia.org/wiki/Deterministic_algorithm) avatars
-for user identities. With the built-in
-[PRNG](https://en.wikipedia.org/wiki/Pseudorandom_number_generator) you create
-the same avatar over and over again based on a seed. Individual avatars are also
-possible: each avatar style provides many options to adjust the result.
+```
+https://avatars.suils.es/suils/svg?seed=Anna
+```
 
-DiceBear is available through the [JavaScript library](/how-to-use/js-library/),
-[PHP library](/how-to-use/php-library/),
-[Python library](/how-to-use/python-library/),
-[Rust library](/how-to-use/rust-library/),
-[Go library](/how-to-use/go-library/),
-[Dart library](/how-to-use/dart-library/), [HTTP API](/how-to-use/http-api/),
-[CLI](/how-to-use/cli/),
-[Figma plugin](https://www.figma.com/community/plugin/1005765655729342787/DiceBear-Exporter),
-[Editor](https://editor.dicebear.com) and [Playground](/playground/), so you can
-integrate it into most projects. The
-[Avatar API](/how-to-use/http-api/) provides URL-based integration without
-installing anything.
-
-## How to use?
+## Ways to use Suils
 
 <DocsHighlights :highlights="highlights" />
 
-## How does it work?
+## How it works
 
-The avatars are created in
-[SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) format. This
-allows to generate avatars dynamically without much computing power. In most
-cases, various SVG elements such as hair, eyes, ears etc. are selected from a
-set and combined to create a character / avatar.
+Each of the 175 styles is a library of hand‑authored SVG parts — heads, eyes,
+mouths, hats, and so on. When you request an avatar, Suils hashes the seed
+deterministically and uses it to pick one part from each category, then composes
+them into a single SVG. Because the choice comes only from the seed, the result
+is completely reproducible: same style + same seed → byte‑for‑byte the same
+avatar.
 
-[FNV-1a](https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function)
-combined with
-[Mulberry32](https://gist.github.com/tommyettinger/46a874533244883189143505d203312c)
-is used as the algorithm for the
-[PRNG](https://en.wikipedia.org/wiki/Pseudorandom_number_generator). The PRNG
-**does not** attempt to be
-[cryptographically secure](https://en.wikipedia.org/wiki/Cryptographically-secure_pseudorandom_number_generator).
+Avatars are generated as
+[SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics), so they're tiny
+and scale to any size. Raster formats (PNG, JPG, WebP, AVIF) are rendered on
+demand from the same SVG.
 
-## Privacy by design
+## Privacy & ownership
 
-DiceBear is built with privacy in mind. When using the
-[JavaScript library](/how-to-use/js-library/),
-[PHP library](/how-to-use/php-library/),
-[Python library](/how-to-use/python-library/),
-[Rust library](/how-to-use/rust-library/), [Go library](/how-to-use/go-library/)
-or [Dart library](/how-to-use/dart-library/), avatars are generated entirely on
-your infrastructure. No personal data ever leaves your systems. For teams that
-require full control over data retention and infrastructure, DiceBear can be
-[self-hosted](/guides/host-the-http-api-yourself/), so there is no dependency on
-external services.
+Suils is privacy‑friendly by design: no accounts, no tracking, no cookies — just
+image requests. Only the seed you put in the URL is ever sent. If you need full
+control over data and availability, you can
+[self‑host the entire stack](/guides/host-the-http-api-yourself/).
+
+All 175 styles are original works, © Suils, MIT licensed — free for personal and
+commercial use with no attribution required. See the [licenses](/licenses/).
+
+Ready? Head to the [quick start](/getting-started/).

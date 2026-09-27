@@ -1,180 +1,45 @@
 import { DefaultTheme } from 'vitepress';
 
-// NOTE: VitePress renders sidebar item `text` with `v-html`, so inline markup is
-// allowed — we use it to attach small status badges (styled via
-// `.vp-sidebar-badge` in theme/styles/main.scss). Groups are intentionally NOT
-// collapsible (no `collapsed` key), so every section stays expanded.
 const sidebar: DefaultTheme.SidebarItem[] = [
   {
-    text: 'Introduction',
+    text: 'Getting started',
     items: [
-      { text: 'What is DiceBear?', link: '/introduction/' },
-      {
-        text: 'DiceBear vs. Alternatives',
-        link: '/guides/avatar-library-comparison/',
-      },
+      { text: 'What is Suils?', link: '/introduction/' },
+      { text: 'Quick start', link: '/getting-started/' },
     ],
   },
   {
-    text: 'How to use',
-    items: [
-      {
-        text: 'JS Library',
-        link: '/how-to-use/js-library/',
-        items: [
-          { text: 'Core', link: '/how-to-use/js-library/' },
-          { text: 'Converter', link: '/how-to-use/js-library/converter/' },
-        ],
-      },
-      {
-        text: 'PHP Library <span class="vp-sidebar-badge is-new">New</span>',
-        link: '/how-to-use/php-library/',
-      },
-      {
-        text: 'Python Library <span class="vp-sidebar-badge is-new">New</span>',
-        link: '/how-to-use/python-library/',
-      },
-      {
-        text: 'Rust Library <span class="vp-sidebar-badge is-new">New</span>',
-        link: '/how-to-use/rust-library/',
-      },
-      {
-        text: 'Go Library <span class="vp-sidebar-badge is-new">New</span>',
-        link: '/how-to-use/go-library/',
-      },
-      {
-        text: 'Dart Library <span class="vp-sidebar-badge is-new">New</span>',
-        link: '/how-to-use/dart-library/',
-      },
-      { text: 'HTTP-API', link: '/how-to-use/http-api/' },
-      { text: 'CLI', link: '/how-to-use/cli/' },
-    ],
+    text: 'HTTP API',
+    items: [{ text: 'API reference', link: '/how-to-use/http-api/' }],
   },
   {
-    text: 'Frameworks',
+    text: 'Integrate',
     items: [
+      { text: 'HTML & CSS', link: '/guides/html/' },
+      { text: 'React', link: '/guides/use-the-library-with-react/' },
+      { text: 'Vue', link: '/guides/use-the-library-with-vue/' },
+      { text: 'Next.js', link: '/guides/use-the-library-with-next-js/' },
       {
-        text: 'Angular',
-        link: '/guides/use-the-library-with-angular/',
-      },
-      {
-        text: 'Flutter',
-        link: '/guides/use-the-library-with-flutter/',
-      },
-      {
-        text: 'Next.js',
-        link: '/guides/use-the-library-with-next-js/',
-      },
-      {
-        text: 'Nuxt',
-        link: '/guides/use-the-library-with-nuxt/',
-      },
-      {
-        text: 'React',
-        link: '/guides/use-the-library-with-react/',
-      },
-      {
-        text: 'React Native',
-        link: '/guides/use-the-library-with-react-native/',
-      },
-      {
-        text: 'Svelte',
-        link: '/guides/use-the-library-with-svelte/',
-      },
-      {
-        text: 'Vue',
-        link: '/guides/use-the-library-with-vue/',
-      },
-    ],
-  },
-  {
-    text: 'Custom Styles',
-    items: [
-      {
-        text: 'With Figma',
-        link: '/guides/create-an-avatar-style-with-figma/',
-      },
-      {
-        text: 'From Scratch',
-        link: '/guides/create-an-avatar-style-from-scratch/',
-      },
-    ],
-  },
-  {
-    text: 'Specification',
-    items: [
-      {
-        text: 'Definition Schema',
-        link: '/specification/definition-schema/',
-      },
-      {
-        text: 'Implement DiceBear Core',
-        link: '/specification/implement-dicebear-core/',
-      },
-    ],
-  },
-  {
-    text: 'Concepts',
-    items: [
-      {
-        text: 'Gender',
-        link: '/guides/how-do-i-set-a-gender/',
-      },
-    ],
-  },
-  {
-    text: 'Use Cases',
-    items: [
-      {
-        text: 'Avatar Placeholder',
-        link: '/guides/use-as-avatar-placeholder/',
-      },
-      {
-        text: 'Gravatar Default Image',
+        text: 'Gravatar default image',
         link: '/guides/use-the-http-api-as-gravatar-default-image/',
       },
       {
-        text: 'Self-host the HTTP-API',
-        link: '/guides/host-the-http-api-yourself/',
+        text: 'Avatar placeholders',
+        link: '/guides/use-as-avatar-placeholder/',
       },
     ],
   },
   {
-    text: 'Advanced',
+    text: 'Self-hosting',
     items: [
-      {
-        text: 'Access Style Options',
-        link: '/guides/access-all-available-options/',
-      },
-      {
-        text: 'Load All Avatar Styles',
-        link: '/guides/load-all-avatar-styles/',
-      },
-      {
-        text: 'Unique Avatar Count',
-        link: '/guides/how-many-unique-avatars/',
-      },
+      { text: 'Run it yourself', link: '/guides/host-the-http-api-yourself/' },
     ],
   },
   {
-    text: 'Contributing',
+    text: 'More',
     items: [
-      {
-        text: 'Documentation',
-        link: '/guides/contribute-to-the-documentation/',
-      },
-      {
-        text: 'Editor',
-        link: '/guides/contribute-to-the-editor/',
-      },
-      {
-        text: 'API',
-        link: '/guides/contribute-to-the-api/',
-      },
-      {
-        text: 'Library',
-        link: '/guides/contribute-to-the-library/',
-      },
+      { text: 'Styles', link: '/styles/' },
+      { text: 'Licenses', link: '/licenses/' },
     ],
   },
 ];

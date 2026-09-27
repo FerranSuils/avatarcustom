@@ -1,5 +1,6 @@
 {
-  "name": "@dicebear/docs",
+  "name": "@suils/docs",
+  "private": true,
   "engines": {
     "node": ">=20.0.0"
   },
@@ -10,36 +11,17 @@
     "preview": "vitepress preview ."
   },
   "dependencies": {
-    "@dicebear/converter": "10.3.0",
-    "@dicebear/core": "10.3.0",
-    "@dicebear/styles": "^10.1.0",
-    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/orbitron": "^5.0.0",
+    "@fontsource/chakra-petch": "^5.0.0",
+    "@fontsource/press-start-2p": "^5.0.0",
+    "@fontsource/rajdhani": "^5.0.0",
     "@lucide/vue": "^1.7.0",
-    "@primeuix/themes": "^2.0.3",
-    "@vueuse/core": "^14.2.0",
-    "canvas-confetti": "^1.9.4",
-    "change-case": "^5.4.4",
-    "chart.js": "^4.5.1",
-    "copy-to-clipboard": "^3.3.3",
-    "globe.gl": "^2.45.0",
-    "highlight.js": "^11.11.1",
-    "idb-keyval": "^6.2.2",
-    "jszip": "^3.10.1",
-    "pinia": "^3.0.4",
-    "prando": "^6.0.1",
-    "primevue": "^4.5.4",
-    "random-int": "^3.1.0",
-    "random-item": "^4.0.1",
-    "simple-icons": "^16.7.0",
     "vitepress": "^2.0.0-alpha.16",
-    "vue": "^3.5.17",
-    "vue-chartjs": "^5.3.3"
+    "vue": "^3.5.17"
   },
   "devDependencies": {
-    "@types/canvas-confetti": "^1.9.0",
-    "@types/json-schema": "^7.0.15",
     "@types/node": "^24.0.3",
+    "sass": "^1.97.3",
     "typescript": "^5.9.3"
-  },
-  "private": true
+  }
 }

@@ -1,121 +1,90 @@
 <script setup lang="ts">
-import { Lock } from '@lucide/vue';
-
 defineProps<{
   url: string;
 }>();
 </script>
 
 <template>
-  <div class="ui-browser-preview">
-    <div class="ui-browser-preview-header">
-      <div class="ui-browser-preview-dots">
-        <span class="ui-browser-preview-dot ui-browser-preview-dot-red"></span>
-        <span
-          class="ui-browser-preview-dot ui-browser-preview-dot-yellow"
-        ></span>
-        <span
-          class="ui-browser-preview-dot ui-browser-preview-dot-green"
-        ></span>
-      </div>
-      <a
-        :href="url"
-        target="_blank"
-        rel="noopener"
-        class="ui-browser-preview-url"
-      >
-        <Lock class="ui-browser-preview-url-lock" :size="12" />
-        <span class="ui-browser-preview-url-text">{{ url }}</span>
+  <div class="browser-preview">
+    <div class="browser-preview-bar">
+      <span class="browser-preview-dots">
+        <i /><i /><i />
+      </span>
+      <a :href="url" target="_blank" rel="noopener" class="browser-preview-url">
+        {{ url }}
       </a>
     </div>
-    <div class="ui-browser-preview-body">
-      <a
-        :href="url"
-        target="_blank"
-        rel="noopener"
-        class="ui-browser-preview-body-anchor"
-      >
-        <img :src="url" width="94" height="94" alt="preview" loading="lazy" />
-      </a>
-    </div>
+    <a :href="url" target="_blank" rel="noopener" class="browser-preview-body">
+      <img :src="url" width="94" height="94" alt="Avatar preview" loading="lazy" />
+    </a>
   </div>
 </template>
 
-<style lang="scss" scoped>
-.ui-browser-preview {
-  border-radius: var(--vp-radius-sm);
+<style scoped>
+.browser-preview {
+  margin: 16px 0;
+  border: 1.5px solid rgba(61, 214, 140, 0.3);
+  border-radius: 12px;
   overflow: hidden;
   background: var(--vp-c-bg);
-  border: 1px solid var(--ui-window-border-color);
-  margin: 16px 0;
+  box-shadow: 0 0 24px var(--suils-glow-soft);
+}
 
-  &-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
-    background: var(--vp-c-bg-soft);
-    border-bottom: 1px solid var(--ui-window-border-color);
-  }
+.browser-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
 
-  &-dots {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-  }
+.browser-preview-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
 
-  &-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+.browser-preview-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vp-c-text-3);
+  opacity: 0.55;
+}
 
-    &-red {
-      background: #ff5f57;
-    }
-    &-yellow {
-      background: #febc2e;
-    }
-    &-green {
-      background: #28c840;
-    }
-  }
+.browser-preview-dots i:nth-child(1) {
+  background: #ff5c7a;
+}
+.browser-preview-dots i:nth-child(2) {
+  background: #f5c451;
+}
+.browser-preview-dots i:nth-child(3) {
+  background: #3dd68c;
+}
 
-  &-url {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 1;
-    min-width: 0;
-    text-decoration: none;
+.browser-preview-url {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-    &::after {
-      display: none !important;
-    }
+.browser-preview-url:hover {
+  color: var(--vp-c-brand-1);
+}
 
-    &-lock {
-      flex-shrink: 0;
-      color: var(--vp-c-text-3);
-    }
+.browser-preview-body {
+  display: block;
+  padding: 20px;
+  line-height: 0;
+}
 
-    &-text {
-      font-size: 13px;
-      color: var(--vp-c-text-2);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
-
-  &-body {
-    padding: 24px;
-
-    &-anchor {
-      display: inline-block;
-
-      &::after {
-        display: none !important;
-      }
-    }
-  }
+.browser-preview-body img {
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
 }
 </style>

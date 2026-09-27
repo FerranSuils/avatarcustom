@@ -1,102 +1,33 @@
 import * as path from 'node:path';
-import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress';
-import { ThemeOptions } from '@theme/types';
+import { defineConfig, type HeadConfig } from 'vitepress';
 
 import sidebarDocs from './config/sidebarDocs';
-import sidebarStyles from './config/sidebarStyles';
-import sidebarTools from './config/sidebarTools';
-import avatarStyles from './config/avatarStyles';
-import avatarUniqueCounts from './config/avatarUniqueCounts';
-import avatarStyleSizes from './config/avatarStyleSizes';
-import { formatStars } from './theme/utils/format';
 
-async function fetchGitHubStars(
-  repos: string[],
-): Promise<Record<string, string>> {
-  const result: Record<string, string> = {};
-  const TIMEOUT_MS = 5000;
+// The site is served under DOCS_BASE (e.g. '/docs/'). Head asset hrefs are
+// emitted at build time, so prefix them with the base manually.
+const BASE = process.env.DOCS_BASE ?? '/';
+const asset = (p: string) => `${BASE.replace(/\/$/, '')}${p}`;
 
-  await Promise.all(
-    repos.map(async (repo) => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-      try {
-        const res = await fetch(`https://api.github.com/repos/${repo}`, {
-          signal: controller.signal,
-        });
-        if (res.ok) {
-          const data = await res.json();
-          result[repo] = formatStars(data.stargazers_count);
-        }
-      } catch (err) {
-        console.warn(
-          `[github-stars] failed for ${repo}:`,
-          err instanceof Error ? err.message : err,
-        );
-      } finally {
-        clearTimeout(timer);
-      }
-    }),
-  );
-
-  return result;
-}
-
-const githubStars = await fetchGitHubStars([
-  'dicebear/dicebear',
-  'nusu/avvvatars',
-  'dmester/jdenticon',
-  'multiavatar/Multiavatar',
-  'boringdesigners/boring-avatars',
-]);
-
-const isProduction = process.env.NODE_ENV === 'production';
-
-const thirdPartyScripts: HeadConfig[] = isProduction
-  ? [
-      [
-        'script',
-        {
-          defer: '',
-          src: 'https://u.dicebear.com/script.js',
-          'data-website-id': '75d27df5-3441-4530-8f29-70d04ae9085e',
-        },
-      ],
-    ]
-  : [];
-
-export default defineConfig<ThemeOptions>({
-  title: 'DiceBear',
+export default defineConfig({
+  base: BASE,
+  title: 'Suils',
+  // Dark is the default; the nav appearance switch toggles to light.
+  appearance: 'dark',
+  // The catalog is API-driven (no per-style doc pages); skip the dead-link
+  // check so links to the live app don't fail the build.
+  ignoreDeadLinks: true,
   description:
-    'DiceBear is a free, open source avatar library and avatar API with 35+ avatar styles. Generate profile pictures and user placeholder images for any project.',
+    'Suils is a self-hosted, deterministic avatar API with 175 in-house avatar styles. Generate profile pictures and placeholder avatars for any project — SVG & raster from any URL.',
   head: [
-    // Most pages load avatars from the HTTP API (seed demo, style showcase,
-    // playground). Warming up the connection hides the DNS/TLS latency on
-    // mobile. The avatars are plain <img> requests (no CORS), so the hint
-    // must not carry a crossorigin attribute to match the connection.
-    ['link', { rel: 'preconnect', href: 'https://api.dicebear.com' }],
-    [
-      'link',
-      {
-        rel: 'icon',
-        type: 'image/png',
-        href: '/favicon-96x96.png',
-        sizes: '96x96',
-      },
-    ],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-    ['link', { rel: 'shortcut icon', href: '/favicon.ico' }],
-    [
-      'link',
-      {
-        rel: 'apple-touch-icon',
-        sizes: '180x180',
-        href: '/apple-touch-icon.png',
-      },
-    ],
-    ['meta', { name: 'apple-mobile-web-app-title', content: 'DiceBear' }],
-    ['link', { rel: 'manifest', href: '/site.webmanifest' }],
-    ['meta', { property: 'og:site_name', content: 'DiceBear' }],
+    // Most pages load avatars from the HTTP API; warming up the connection
+    // hides the DNS/TLS latency. Plain <img> requests (no CORS), so the hint
+    // must not carry a crossorigin attribute.
+    ['link', { rel: 'preconnect', href: 'https://avatars.suils.es' }],
+    ['link', { rel: 'icon', type: 'image/png', href: asset('/favicon-96x96.png'), sizes: '96x96' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: asset('/apple-touch-icon.png') }],
+    ['meta', { name: 'apple-mobile-web-app-title', content: 'Suils' }],
+    ['link', { rel: 'manifest', href: asset('/site.webmanifest') }],
+    ['meta', { property: 'og:site_name', content: 'Suils' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
     [
@@ -105,52 +36,29 @@ export default defineConfig<ThemeOptions>({
       JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'DiceBear',
-        url: 'https://www.dicebear.com',
+        name: 'Suils',
+        url: 'https://avatars.suils.es',
         description:
-          'DiceBear is a free, open source avatar library and Avatar API. Generate unique, deterministic SVG avatars and profile pictures with 35+ styles — privacy-focused and self-hostable.',
+          'Suils is a self-hosted, deterministic Avatar API. Generate unique SVG avatars and profile pictures with 175 in-house styles — privacy-focused and self-hostable.',
       }),
     ],
-    [
-      'script',
-      { type: 'application/ld+json' },
-      JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'DiceBear',
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Any',
-        url: 'https://www.dicebear.com',
-        description:
-          'Privacy-focused, open source SVG avatar library with 35+ styles. Free Avatar API, JavaScript library, PHP library, Python library, Rust library, Go library, Dart library, and CLI for generating deterministic profile pictures and user placeholder images.',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-      }),
-    ],
-    ...thirdPartyScripts,
   ],
   srcDir: path.join(__dirname, '..', 'pages'),
   transformHead: (ctx) => {
     const result: HeadConfig[] = [];
 
-    // The theme renders text with the self-hosted variable Inter (see
-    // theme/index.ts); VitePress's built-in Inter is disabled via
-    // theme-without-fonts. Preload the latin subset so the first paint
-    // doesn't wait a full round trip after the CSS arrives. Font preloads
-    // always need `crossorigin`, even for same-origin requests.
-    const interFont = ctx.assets.find((asset) =>
-      /inter-latin-wght-normal\.[\w-]+\.woff2$/.test(asset),
+    // Preload the self-hosted body font so the first paint doesn't wait a
+    // full round trip after the CSS arrives. Font preloads always need
+    // `crossorigin`, even for same-origin requests.
+    const bodyFont = ctx.assets.find((a) =>
+      /rajdhani-latin-500-normal\.[\w-]+\.woff2$/.test(a),
     );
-
-    if (interFont) {
+    if (bodyFont) {
       result.push([
         'link',
         {
           rel: 'preload',
-          href: interFont,
+          href: bodyFont,
           as: 'font',
           type: 'font/woff2',
           crossorigin: '',
@@ -162,8 +70,7 @@ export default defineConfig<ThemeOptions>({
       const canonicalPath = ctx.pageData.relativePath
         .replace('index.md', '')
         .replace(/\.md$/, '');
-
-      const canonicalUrl = `https://www.dicebear.com/${canonicalPath}`;
+      const canonicalUrl = `https://avatars.suils.es/docs/${canonicalPath}`;
 
       result.push(['link', { rel: 'canonical', href: canonicalUrl }]);
 
@@ -172,11 +79,11 @@ export default defineConfig<ThemeOptions>({
       }
 
       const pageTitle =
-        ctx.pageData.frontmatter.title || ctx.pageData.title || 'DiceBear';
+        ctx.pageData.frontmatter.title || ctx.pageData.title || 'Suils';
       const pageDescription =
         ctx.pageData.frontmatter.description ||
         ctx.pageData.description ||
-        'DiceBear is a free, open source avatar library and Avatar API with 35+ avatar styles.';
+        'Suils is a self-hosted, deterministic avatar API with 175 in-house avatar styles.';
 
       result.push(
         ['meta', { property: 'og:title', content: pageTitle }],
@@ -190,74 +97,40 @@ export default defineConfig<ThemeOptions>({
     return result;
   },
   vite: {
-    ssr: {
-      noExternal: ['vue-countup-v3', 'vue-chartjs', 'globe.gl', 'three'],
-    },
     resolve: {
       alias: {
-        '@playground': path.resolve(__dirname, 'theme/components/playground'),
         '@theme': path.resolve(__dirname, 'theme'),
-        './components/VPLocalNav.vue': path.resolve(
-          __dirname,
-          'theme/components/layout/LayoutVPLocalNav.vue',
-        ),
       },
     },
   },
   themeConfig: {
-    avatarStyles,
-    avatarUniqueCounts,
-    avatarStyleSizes,
-    githubStars,
+    logo: '/logo.png',
     siteTitle: '',
-    // Intrinsic SVG dimensions as explicit attributes so the browser can
-    // reserve the aspect ratio before the file loads (the displayed size
-    // comes from the theme's CSS height). VPImage spreads nested src
-    // objects onto the <img> at runtime, but ThemeableImage only types the
-    // light/dark form with plain strings, hence the double cast.
-    logo: {
-      dark: { src: '/logo-dark.svg', width: 183, height: 32 },
-      light: { src: '/logo.svg', width: 183, height: 32 },
-    } as unknown as DefaultTheme.ThemeableImage,
     externalLinkIcon: true,
     search: {
       provider: 'local',
     },
     nav: [
-      { text: 'Playground', link: '/playground/', activeMatch: '^/playground' },
       {
         text: 'Docs',
         link: '/introduction/',
-        activeMatch: '^/(introduction|how-to-use|guides|specification)',
+        activeMatch: '^/(introduction|getting-started|how-to-use|guides)',
       },
-      {
-        text: 'Styles',
-        link: '/styles/',
-        activeMatch: '^/styles',
-      },
-      { text: 'Editor', link: 'https://editor.dicebear.com' },
-      {
-        text: '10.x',
-        items: [{ text: '9.x', link: 'https://v9.dicebear.com' }],
-      },
+      { text: 'Styles', link: '/styles/', activeMatch: '^/styles' },
+      { text: 'Editor', link: 'https://avatars.suils.es/editor' },
+      { text: 'API', link: 'https://avatars.suils.es' },
     ],
     outline: [2, 2],
     socialLinks: [],
-    editLink: {
-      pattern:
-        'https://github.com/dicebear/dicebear/edit/10.x/apps/docs/pages/:path',
-    },
     sidebar: {
       '/introduction/': sidebarDocs,
-      '/styles/': sidebarStyles,
+      '/getting-started/': sidebarDocs,
       '/how-to-use/': sidebarDocs,
       '/guides/': sidebarDocs,
-      '/specification/': sidebarDocs,
-      '/tools/': sidebarTools,
+      '/licenses/': sidebarDocs,
     },
   },
   sitemap: {
-    hostname: 'https://www.dicebear.com',
+    hostname: 'https://avatars.suils.es/docs/',
   },
-  markdown: {},
 });

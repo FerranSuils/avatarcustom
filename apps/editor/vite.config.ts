@@ -3,9 +3,6 @@ import { execSync } from 'node:child_process';
 
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
-import Components from 'unplugin-vue-components/vite';
-import { PrimeVueResolver } from '@primevue/auto-import-resolver';
 
 const commitHash = (
   process.env.GIT_REV ?? execSync('git rev-parse --short HEAD').toString()
@@ -13,23 +10,17 @@ const commitHash = (
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    Components({
-      resolvers: [PrimeVueResolver()],
-    }),
-    VueI18nPlugin({
-      include: './src/messages/*.json',
-      strictMessage: false,
-    }),
-  ],
+  // Base public path. Defaults to '/' for local dev; set VITE_BASE (e.g.
+  // '/editor/') when the built app is served under a sub-path behind a proxy.
+  base: process.env.VITE_BASE ?? '/',
+  plugins: [vue()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
   define: {
-    __dicebearEditorVersion: JSON.stringify(
+    __suilsEditorVersion: JSON.stringify(
       `${new Date().toISOString().split('T')[0]}-${commitHash}`,
     ),
   },

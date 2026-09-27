@@ -1,75 +1,94 @@
 <script setup lang="ts">
+import { withBase } from 'vitepress';
 import type { Component } from 'vue';
-import { UiCard, UiIconBox } from '../ui';
 
 defineProps<{
-  highlights: Array<{
+  highlights: {
     icon: Component;
     title: string;
     description: string;
     color: string;
-    link?: string;
-  }>;
+    link: string;
+  }[];
 }>();
+
+function isExternal(link: string): boolean {
+  return /^https?:\/\//.test(link);
+}
+
+function resolveHref(link: string): string {
+  return isExternal(link) ? link : withBase(link);
+}
 </script>
 
 <template>
   <div class="docs-highlights">
-    <UiCard
-      v-for="highlight in highlights"
-      :key="highlight.title"
-      :href="highlight.link"
-      padding="xl"
+    <a
+      v-for="item in highlights"
+      :key="item.title"
+      :href="resolveHref(item.link)"
+      :target="isExternal(item.link) ? '_blank' : undefined"
+      :rel="isExternal(item.link) ? 'noopener' : undefined"
       class="docs-highlights-card"
     >
-      <UiIconBox
-        size="md"
-        :color="highlight.color"
+      <span
         class="docs-highlights-icon"
+        :style="{ color: item.color, background: `color-mix(in srgb, ${item.color} 14%, transparent)` }"
       >
-        <component :is="highlight.icon" />
-      </UiIconBox>
-      <h3 class="docs-highlights-title">{{ highlight.title }}</h3>
-      <p class="docs-highlights-desc">{{ highlight.description }}</p>
-    </UiCard>
+        <component :is="item.icon" :size="22" />
+      </span>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+    </a>
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .docs-highlights {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 16px;
   margin: 24px 0;
+}
 
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
+.docs-highlights-card {
+  display: block;
+  border: 1.5px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  padding: 22px;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
 
-  @media (max-width: 640px) {
-    &-card {
-      --ui-card-padding: 24px;
-    }
-  }
+.docs-highlights-card:hover {
+  border-color: var(--vp-c-brand-2);
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px var(--suils-glow-soft);
+}
 
-  &-icon {
-    margin-bottom: 16px;
-  }
+.docs-highlights-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
 
-  &-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--vp-c-text-1);
-    margin: 0 0 8px;
-    border: none;
-    padding: 0;
-  }
+.docs-highlights-card h3 {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  border: none;
+  padding: 0;
+}
 
-  &-desc {
-    font-size: 14px;
-    color: var(--vp-c-text-2);
-    margin: 0;
-    line-height: 1.7;
-  }
+.docs-highlights-card p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
 }
 </style>

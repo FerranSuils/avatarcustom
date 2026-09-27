@@ -1,0 +1,104 @@
+/**
+ * Suils — gaming/HUD brand on top of the VitePress default theme.
+ * Dark is the default (config `appearance: 'dark'`); the nav switch toggles
+ * to light. Both palettes are tuned below.
+ */
+
+:root {
+  --vp-font-family-base:
+    'Rajdhani', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --vp-font-family-heading:
+    'Orbitron Variable', 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+  --suils-arcade: 'Press Start 2P', ui-monospace, monospace;
+  --suils-code: 'Chakra Petch', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --suils-glow: rgba(61, 214, 140, 0.45);
+  --suils-glow-soft: rgba(61, 214, 140, 0.16);
+
+  /* Brand green. brand-1 (links/active) is a darker green for contrast on the
+     light background; fills stay bright green. */
+  --vp-c-brand-1: #0e8c58;
+  --vp-c-brand-2: #3dd68c;
+  --vp-c-brand-3: #3dd68c;
+  --vp-c-brand-soft: rgba(61, 214, 140, 0.14);
+
+  /* Brand buttons: bright green fill with dark ink, in both themes. */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #06130b;
+  --vp-button-brand-bg: #3dd68c;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #06130b;
+  --vp-button-brand-hover-bg: #34c47f;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #06130b;
+  --vp-button-brand-active-bg: #2fb374;
+}
+
+.dark {
+  /* On dark, bright green reads fine for links/active. */
+  --vp-c-brand-1: #3dd68c;
+
+  --vp-c-bg: #07090d;
+  --vp-c-bg-alt: #0a0e14;
+  --vp-c-bg-elv: #131a24;
+  --vp-c-bg-soft: #0d1219;
+  --vp-c-divider: #1f2a38;
+  --vp-c-border: #1f2a38;
+}
+
+body {
+  font-weight: 500;
+  font-size: 17px;
+}
+
+/* Techy display headings (Orbitron), uppercase in doc pages. */
+h1,
+h2,
+h3,
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.VPFeature .title {
+  font-family: var(--vp-font-family-heading);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.vp-doc h1,
+.vp-doc h2 {
+  text-transform: uppercase;
+}
+
+/* Cyber-cut buttons with a neon glow on the primary. */
+.VPButton {
+  border-radius: 10px 2px 10px 2px !important;
+  font-family: var(--vp-font-family-base);
+  font-weight: 700 !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.VPButton.brand {
+  box-shadow: 0 0 20px var(--suils-glow);
+}
+
+/* Angular surfaces. */
+.vp-doc div[class*='language-'],
+.vp-code-group {
+  border-radius: 10px;
+}
+.custom-block {
+  border-radius: 10px;
+}
+
+/* HUD caps for the top nav. */
+.VPNavBarMenuLink {
+  font-weight: 600 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Sidebar quest-log: bold uppercase world headers. */
+.VPSidebarItem.level-0 > .item > .text {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

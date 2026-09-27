@@ -1,55 +1,47 @@
 ---
-title: React Avatar Library – DiceBear Integration
+title: Use Suils in React
 description: >
-  Use DiceBear SVG avatars in React via JS library or avatar API. Generate
-  deterministic profile pictures and user placeholder images in React apps.
+  A tiny reusable Avatar component that renders a deterministic Suils avatar from
+  a seed — no SDK required.
 ---
 
-# React avatar library: using DiceBear with React
+<script setup>
+import BrowserPreview from '@theme/components/ui/UiBrowserPreview.vue';
+</script>
 
-DiceBear works in React via the JS library or the HTTP API. Use `useMemo` to
-generate deterministic SVG profile pictures from a seed, or use the HTTP API as a
-plain `<img src>` with no additional dependencies.
+# Use Suils in React
 
-You can use DiceBear with React either via the
-[JS-Library](/how-to-use/js-library/) or the [HTTP-API](/how-to-use/http-api/).
+A Suils avatar is just an image URL, so no SDK is needed. Wrap it in a small
+component:
 
-## With the JS library
+```tsx
+type AvatarProps = {
+  seed: string;
+  styleName?: string;
+  size?: number;
+};
 
-```jsx
-import { useMemo } from 'react';
-import { Style, Avatar } from '@dicebear/core';
-import lorelei from '@dicebear/styles/lorelei.json' with { type: 'json' };
+export function Avatar({ seed, styleName = 'suils', size = 96 }: AvatarProps) {
+  const url = `https://avatars.suils.es/${styleName}/svg?seed=${encodeURIComponent(seed)}`;
 
-const style = new Style(lorelei);
-
-export default function UserAvatar({ seed = 'Alice' }) {
-  const avatar = useMemo(() => {
-    return new Avatar(style, {
-      seed,
-      size: 128,
-      // ... other options
-    }).toDataUri();
-  }, [seed]);
-
-  return <img src={avatar} alt="Avatar" />;
+  return (
+    <img
+      src={url}
+      width={size}
+      height={size}
+      alt={`${seed}'s avatar`}
+      style={{ borderRadius: '50%' }}
+    />
+  );
 }
 ```
 
-## With the HTTP API
-
-```jsx
-import { useMemo } from 'react';
-
-export default function Avatar({ seed = 'Alice' }) {
-  const avatar = useMemo(() => {
-    const url = new URL('https://api.dicebear.com/10.x/lorelei/svg');
-    url.searchParams.set('seed', seed);
-    url.searchParams.set('size', '128');
-    // ... other options
-    return url.href;
-  }, [seed]);
-
-  return <img src={avatar} alt="Avatar" />;
-}
+```tsx
+<Avatar seed={user.id} styleName="kawaii" />
 ```
+
+<BrowserPreview url="https://avatars.suils.es/kawaii/svg?seed=user-8f3a2c" />
+
+Because the avatar is deterministic, you can key React lists on the seed and the
+image is safe to cache. For raster output (e.g. `<meta>` OG images) request `png`
+with a `size`.

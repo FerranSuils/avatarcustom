@@ -1,9 +1,9 @@
 ---
 layout: page
-title: DiceBear | Open Source Avatar Library & API
+title: Suils | Open Source Avatar Library & API
 titleTemplate: false
 description: >
-  DiceBear is a free, open source avatar library and avatar API with 35+ styles.
+  Suils is a self-hosted, deterministic avatar API with 175 in-house styles.
   Create deterministic SVG profile pictures and placeholder avatars for user
   profiles, apps, and any project. Privacy-focused and self-hostable.
 aside: false

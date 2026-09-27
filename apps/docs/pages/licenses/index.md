@@ -2,7 +2,7 @@
 editLink: false
 aside: false
 
-description: Get an overview of the licenses used at DiceBear.
+description: Get an overview of the licenses used at Suils.
 ---
 
 <script setup lang="ts">
@@ -11,7 +11,7 @@ import PageLicenses from '@theme/components/pages/PageLicenses.vue';
 
 # Licenses
 
-While our code is MIT licensed, the avatar styles are licensed under different
-licenses that the artists can choose themselves.
+Suils is MIT licensed, and all 175 avatar styles are original works owned by
+Suils.
 
 <PageLicenses />

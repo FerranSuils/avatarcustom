@@ -1,67 +1,49 @@
 ---
-title: Vue Avatar Library – DiceBear Integration
+title: Use Suils in Vue
 description: >
-  Add DiceBear SVG avatars to Vue 3 projects via the JavaScript avatar library
-  or avatar API. Includes TypeScript support.
+  A tiny reusable Avatar component that renders a deterministic Suils avatar from
+  a seed — no SDK required.
 ---
 
-# Vue avatar library: using DiceBear with Vue
+<script setup>
+import BrowserPreview from '@theme/components/ui/UiBrowserPreview.vue';
+</script>
 
-Wrap avatar generation in a `computed` property to keep profile pictures in sync
-with reactive data. Use the JS library for full control, or the HTTP API for a
-dependency-free approach.
+# Use Suils in Vue
 
-You can use DiceBear with Vue either via the
-[JS-Library](/how-to-use/js-library/) or the [HTTP-API](/how-to-use/http-api/).
-
-## With the JS library
+A Suils avatar is just an image URL. Wrap it in a single‑file component:
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
-import { Style, Avatar } from '@dicebear/core';
-import lorelei from '@dicebear/styles/lorelei.json' with { type: 'json' };
 
-const style = new Style(lorelei);
+const props = withDefaults(
+  defineProps<{ seed: string; styleName?: string; size?: number }>(),
+  { styleName: 'suils', size: 96 },
+);
 
-const props = defineProps({
-  seed: { type: String, default: 'Alice' },
-});
-
-const avatar = computed(() =>
-  new Avatar(style, {
-    seed: props.seed,
-    size: 128,
-    // ... other options
-  }).toDataUri(),
+const url = computed(
+  () =>
+    `https://avatars.suils.es/${props.styleName}/svg?seed=${encodeURIComponent(props.seed)}`,
 );
 </script>
 
 <template>
-  <img :src="avatar" alt="Avatar" />
+  <img
+    :src="url"
+    :width="size"
+    :height="size"
+    :alt="`${seed}'s avatar`"
+    style="border-radius: 50%"
+  />
 </template>
 ```
-
-## With the HTTP API
 
 ```vue
-<script setup>
-import { computed } from 'vue';
-
-const props = defineProps({
-  seed: { type: String, default: 'Alice' },
-});
-
-const src = computed(() => {
-  const url = new URL('https://api.dicebear.com/10.x/lorelei/svg');
-  url.searchParams.set('seed', props.seed);
-  url.searchParams.set('size', '128');
-  // ... other options
-  return url.href;
-});
-</script>
-
-<template>
-  <img :src="src" alt="Avatar" />
-</template>
+<Avatar :seed="user.id" style-name="unicorn" />
 ```
+
+<BrowserPreview url="https://avatars.suils.es/unicorn/svg?seed=user-8f3a2c" />
+
+Because the avatar is deterministic, the same seed always renders the same
+image, so it's safe to cache. For raster output request `png` with a `size`.

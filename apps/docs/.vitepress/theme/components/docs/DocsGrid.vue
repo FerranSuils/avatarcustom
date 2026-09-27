@@ -1,82 +1,72 @@
 <script setup lang="ts">
-import { UiCard } from '../ui';
-
-withDefaults(
-  defineProps<{
-    items: Array<{ title: string; description: string; badge?: string }>;
-    columns?: 2 | 3;
-  }>(),
-  {
-    columns: 3,
-  },
-);
+defineProps<{
+  items: { title: string; description: string; badge?: string }[];
+}>();
 </script>
 
 <template>
-  <div class="docs-grid" :class="`docs-grid-cols-${columns}`">
-    <UiCard v-for="item in items" :key="item.title" class="docs-grid-card">
-      <div class="docs-grid-header">
-        <span class="docs-grid-title">{{ item.title }}</span>
-        <Badge v-if="item.badge" type="tip">{{ item.badge }}</Badge>
+  <div class="docs-grid">
+    <div v-for="item in items" :key="item.title" class="docs-grid-card">
+      <div class="docs-grid-head">
+        <h3>{{ item.title }}</h3>
+        <span v-if="item.badge" class="docs-grid-badge">{{ item.badge }}</span>
       </div>
-      <p class="docs-grid-desc">{{ item.description }}</p>
-    </UiCard>
+      <p>{{ item.description }}</p>
+    </div>
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .docs-grid {
   display: grid;
-  gap: 12px;
-  margin: 24px 0;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
 
-  &-cols-2 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.docs-grid-card {
+  border: 1.5px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  padding: 18px 20px;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
 
-  &-cols-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.docs-grid-card:hover {
+  border-color: var(--vp-c-brand-2);
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px var(--suils-glow-soft);
+}
 
-  @media (max-width: 768px) {
-    &-cols-3 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+.docs-grid-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
-  @media (max-width: 640px) {
-    &-cols-2,
-    &-cols-3 {
-      grid-template-columns: 1fr;
-    }
-  }
+.docs-grid-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  padding: 0;
+}
 
-  &-card {
-    :deep(.ui-card-body) {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-  }
+.docs-grid-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vp-c-brand-3);
+  background: rgba(61, 214, 140, 0.12);
+  border: 1px solid rgba(61, 214, 140, 0.35);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
 
-  &-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  &-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--vp-c-text-1);
-  }
-
-  &-desc {
-    font-size: 14px;
-    color: var(--vp-c-text-2);
-    margin: 0;
-    line-height: 1.7;
-  }
+.docs-grid-card p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
 }
 </style>

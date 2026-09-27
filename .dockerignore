@@ -1,0 +1,17 @@
+# Keep the build context small and force fresh installs/builds in-image.
+.git
+.github
+.vscode
+**/node_modules
+**/lib
+**/dist
+**/.turbo
+**/.cache
+apps/docs/.vitepress/cache
+apps/docs/.vitepress/dist
+apps/editor/preview.png
+**/*.log
+# Build/deploy docs not needed inside images (keeps Dockerfile edits from
+# busting the build cache). docker/nginx/ IS needed by the runtime stage.
+docker/*.Dockerfile
+docker/README.md

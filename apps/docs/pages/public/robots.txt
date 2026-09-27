@@ -1,4 +1,4 @@
-Sitemap: https://www.dicebear.com/sitemap.xml
+Sitemap: https://avatars.suils.es/sitemap.xml
 
 User-agent: *
 Disallow: /legal/site-notice/
