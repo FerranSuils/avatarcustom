@@ -1,0 +1,17 @@
+{
+  "canvas": { "width": 864, "height": 1152, "aspect": "3:4", "note": "Lienzo canónico de retrato 3:4. Todas las posiciones son normalizadas (0..1) respecto a este lienzo." },
+  "parts": {
+    "face_shape": { "anchor": "center", "position": { "cx": 0.50, "cy": 0.48 }, "z": 0, "note": "Plantilla de contorno de cara; ocupa el área cefálica completa" },
+    "skin":       { "anchor": "face", "position": { "cx": 0.50, "cy": 0.48 }, "z": 1, "note": "Parche de piel (tono/textura) recortado al contorno de la cara" },
+    "eyes":       { "anchor": "pair", "position": { "left": { "cx": 0.37, "cy": 0.42 }, "right": { "cx": 0.63, "cy": 0.42 } }, "z": 3, "note": "Par simétrico de ojos; separación interpupilar ~0.26 del ancho" },
+    "eyebrows":   { "anchor": "pair", "position": { "left": { "cx": 0.37, "cy": 0.35 }, "right": { "cx": 0.63, "cy": 0.35 } }, "z": 3, "note": "Par de cejas sobre los ojos" },
+    "nose":       { "anchor": "center", "position": { "cx": 0.50, "cy": 0.55 }, "z": 3, "note": "Nariz centrada entre ojos y boca" },
+    "mouth":      { "anchor": "center", "position": { "cx": 0.50, "cy": 0.67 }, "z": 3, "note": "Boca/labios centrados bajo la nariz" },
+    "ears":       { "anchor": "pair", "position": { "left": { "cx": 0.155, "cy": 0.47 }, "right": { "cx": 0.845, "cy": 0.47 } }, "z": 2, "note": "Orejas a ambos lados, a la altura ojos-nariz" },
+    "hair":       { "anchor": "head", "position": { "cx": 0.50, "cy": 0.18 }, "z": 4, "note": "Pelo: cubre coronilla y según estilo cuello/hombros; se superpone a orejas si el estilo las cubre" },
+    "facial_hair":{ "anchor": "mouth_chin", "position": { "cx": 0.50, "cy": 0.72 }, "z": 3, "note": "Bigote/barba/vello facial alrededor de boca y mentón; 'none' = sin vello" },
+    "gender":     { "anchor": "meta", "position": null, "z": -1, "note": "Atributo de presentación (m/f/andrógino): guía cejas, pelo, vello facial y mandíbula al componer; no es una capa superponible" }
+  },
+  "combinatorics": "24 variantes por capa → hasta 24^9 capas visuales ≈ 2.6 billones de combinaciones (más el atributo gender: ×3).",
+  "assembly_protocol": "Cada avatar se compone sembrando la identidad desde la foto/seed y recolocando las partes elegidas del manifest según estas coordenadas. Ver README en assets/parts/README.md."
+}

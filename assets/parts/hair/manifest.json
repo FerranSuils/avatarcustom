@@ -1,0 +1,11 @@
+{
+  "type": "hair",
+  "count": 0,
+  "expected": 24,
+  "position": {
+    "cx": 0.5,
+    "cy": 0.18
+  },
+  "z": 4,
+  "variants": []
+}

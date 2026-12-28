@@ -1,0 +1,67 @@
+{
+  "type": "mouth",
+  "count": 5,
+  "expected": 24,
+  "position": {
+    "cx": 0.5,
+    "cy": 0.67
+  },
+  "z": 3,
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 832426
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1143210
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1054027
+    },
+    {
+      "file": "variant-05.png",
+      "index": "05",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 932652
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 858274
+    }
+  ]
+}

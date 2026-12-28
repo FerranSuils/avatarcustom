@@ -1,0 +1,11 @@
+{
+  "type": "face_shape",
+  "count": 0,
+  "expected": 24,
+  "position": {
+    "cx": 0.5,
+    "cy": 0.48
+  },
+  "z": 0,
+  "variants": []
+}

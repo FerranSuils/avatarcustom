@@ -1,0 +1,103 @@
+{
+  "type": "eyebrows",
+  "count": 5,
+  "expected": 24,
+  "position": {
+    "left": {
+      "cx": 0.37,
+      "cy": 0.35
+    },
+    "right": {
+      "cx": 0.63,
+      "cy": 0.35
+    }
+  },
+  "z": 3,
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "eyebrows",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.35
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.35
+        }
+      },
+      "z": 3,
+      "bytes": 902737
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "eyebrows",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.35
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.35
+        }
+      },
+      "z": 3,
+      "bytes": 931810
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "eyebrows",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.35
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.35
+        }
+      },
+      "z": 3,
+      "bytes": 826446
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "eyebrows",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.35
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.35
+        }
+      },
+      "z": 3,
+      "bytes": 993558
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "eyebrows",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.35
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.35
+        }
+      },
+      "z": 3,
+      "bytes": 899036
+    }
+  ]
+}

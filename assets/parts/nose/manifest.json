@@ -1,0 +1,100 @@
+{
+  "type": "nose",
+  "count": 8,
+  "expected": 24,
+  "position": {
+    "cx": 0.5,
+    "cy": 0.55
+  },
+  "z": 3,
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1105430
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1071061
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1245375
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1037452
+    },
+    {
+      "file": "variant-05.png",
+      "index": "05",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1167062
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1324256
+    },
+    {
+      "file": "variant-07.png",
+      "index": "07",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1211156
+    },
+    {
+      "file": "variant-08.png",
+      "index": "08",
+      "type": "nose",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.55
+      },
+      "z": 3,
+      "bytes": 1021508
+    }
+  ]
+}

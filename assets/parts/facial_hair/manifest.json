@@ -1,0 +1,11 @@
+{
+  "type": "facial_hair",
+  "count": 0,
+  "expected": 24,
+  "position": {
+    "cx": 0.5,
+    "cy": 0.72
+  },
+  "z": 3,
+  "variants": []
+}

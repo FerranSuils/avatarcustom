@@ -1,0 +1,426 @@
+{
+  "type": "eyes",
+  "count": 24,
+  "expected": 24,
+  "position": {
+    "left": {
+      "cx": 0.37,
+      "cy": 0.42
+    },
+    "right": {
+      "cx": 0.63,
+      "cy": 0.42
+    }
+  },
+  "z": 3,
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1147198
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1124900
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1168476
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1148189
+    },
+    {
+      "file": "variant-05.png",
+      "index": "05",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 940013
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1041430
+    },
+    {
+      "file": "variant-07.png",
+      "index": "07",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1181022
+    },
+    {
+      "file": "variant-08.png",
+      "index": "08",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1081220
+    },
+    {
+      "file": "variant-09.png",
+      "index": "09",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 802401
+    },
+    {
+      "file": "variant-10.png",
+      "index": "10",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 742000
+    },
+    {
+      "file": "variant-11.png",
+      "index": "11",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1219518
+    },
+    {
+      "file": "variant-12.png",
+      "index": "12",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 754121
+    },
+    {
+      "file": "variant-13.png",
+      "index": "13",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1249240
+    },
+    {
+      "file": "variant-14.png",
+      "index": "14",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1149284
+    },
+    {
+      "file": "variant-15.png",
+      "index": "15",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1120280
+    },
+    {
+      "file": "variant-16.png",
+      "index": "16",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 734970
+    },
+    {
+      "file": "variant-17.png",
+      "index": "17",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1295932
+    },
+    {
+      "file": "variant-18.png",
+      "index": "18",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1294594
+    },
+    {
+      "file": "variant-19.png",
+      "index": "19",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1297762
+    },
+    {
+      "file": "variant-20.png",
+      "index": "20",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1275021
+    },
+    {
+      "file": "variant-21.png",
+      "index": "21",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1278993
+    },
+    {
+      "file": "variant-22.png",
+      "index": "22",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1282395
+    },
+    {
+      "file": "variant-23.png",
+      "index": "23",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1295226
+    },
+    {
+      "file": "variant-24.png",
+      "index": "24",
+      "type": "eyes",
+      "position": {
+        "left": {
+          "cx": 0.37,
+          "cy": 0.42
+        },
+        "right": {
+          "cx": 0.63,
+          "cy": 0.42
+        }
+      },
+      "z": 3,
+      "bytes": 1295055
+    }
+  ]
+}

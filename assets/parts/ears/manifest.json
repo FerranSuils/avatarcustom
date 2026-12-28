@@ -1,0 +1,17 @@
+{
+  "type": "ears",
+  "count": 0,
+  "expected": 24,
+  "position": {
+    "left": {
+      "cx": 0.155,
+      "cy": 0.47
+    },
+    "right": {
+      "cx": 0.845,
+      "cy": 0.47
+    }
+  },
+  "z": 2,
+  "variants": []
+}
