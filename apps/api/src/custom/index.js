@@ -187,6 +187,7 @@ import * as bountyhunter from './bountyhunter.js';
 import * as spacepirate from './spacepirate.js';
 import * as mothman from './mothman.js';
 import * as swamp from './swamp.js';
+import * as real from './real.js';
 
 export const styles = {
   suils, anime, kawaii, minimal, furry,
@@ -216,4 +217,6 @@ export const styles = {
   jackolantern, gingerbread, cupid, nutcracker, plaguedoctor, gargoyle,
   mecha, android, ufo, hologram, glitch, vaporwave,
   timetraveler, wastelander, bountyhunter, spacepirate, mothman, swamp,
+  // photorealistic (PNG piece compositor, deterministic by seed)
+  real,
 };

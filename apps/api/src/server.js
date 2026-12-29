@@ -114,6 +114,17 @@ async function handleAvatar(res, styleName, format, params) {
   };
 
   try {
+    // Optional module hooks: styles whose raster/json output cannot be produced
+    // from a shared SVG (e.g. "real" composites PNG pieces) implement these.
+    if (format !== 'svg' && format !== 'json' && mod.renderRaster) {
+      const buffer = await mod.renderRaster(seed, options);
+      return send(res, 200, MIME[format], buffer, { cache: true });
+    }
+    if (format === 'json' && mod.renderJson) {
+      const traits = await mod.renderJson(seed);
+      return sendJson(res, 200, { style: styleName, seed, options: traits }, { cache: true });
+    }
+
     const svg = mod.render(seed, options);
     if (format === 'svg') return send(res, 200, MIME.svg, svg, { cache: true });
     if (format === 'json') {

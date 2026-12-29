@@ -23,6 +23,12 @@ services:
       MAX_SIZE: "${MAX_SIZE:-1024}"
       CACHE_CONTROL_MAX_AGE: "${CACHE_CONTROL_MAX_AGE:-86400}"
       PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-https://avatars.suils.es}"
+      # Directory with the photorealistic PNG pieces (read-only volume below).
+      PARTS_DIR: /app/assets/parts
+    volumes:
+      # 240 photorealistic pieces are mounted read-only instead of being
+      # baked into the image (.dockerignore excludes assets/ to keep it light).
+      - ./assets/parts:/app/assets/parts:ro
     expose:
       - "3000"
     healthcheck:

@@ -40,6 +40,8 @@ export const CUSTOM_STYLES = [
   'jackolantern', 'gingerbread', 'cupid', 'nutcracker', 'plaguedoctor', 'gargoyle',
   'mecha', 'android', 'ufo', 'hologram', 'glitch', 'vaporwave',
   'timetraveler', 'wastelander', 'bountyhunter', 'spacepirate', 'mothman', 'swamp',
+  // photorealistic (PNG piece compositor; raster/json only)
+  'real',
 ] as const;
 
 export type CustomStyleName = (typeof CUSTOM_STYLES)[number];
