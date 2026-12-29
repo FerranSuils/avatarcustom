@@ -28,6 +28,7 @@ Generar avatares con IA de personas humanas realistas basados en fotos de DNI co
 - 2026-12-29: **recomposición generativa de identidad vía Grok completada** → `carmen-espanola-01-recomposed.png` (antes era la versión rota con patches translúcidos; se sustituyó). Identidad verificada como idéntica a la seed (única diferencia: fondo gris algo más oscuro, aceptado por el usuario).
 - 2026-12-29: limpieza de previews de prueba (02–04, eyes-test); automatización `avatar01-recompose-watch` (`aut_2c08254ea001q9aXyuJoRrtwC4`) desactivada; commit final `b3c2fcf` (241 archivos, sin coautor).
 - 2026-12-29: **push a `origin/master`** (`f8b9798..b3c2fcf`) completado; repo sincronizado con GitHub (`FerranSuils/avatarcustom`).
+- 2026-12-29: `.dockerignore` ampliado → excluye `assets/`, `scripts/`, `.venv/`, `.python-version`, `.ai-context/` (no se usan en el build Docker; evita ~255 MB en el contexto/imagen). Verificado: ningún Dockerfile/compose copia esas rutas. Commit `da904dc`, pusheado a `origin/master`.
 
 ## Pendientes / bloqueos
 - Ninguno activo. Avatar 01 cerrado.
