@@ -15,3 +15,14 @@ apps/editor/preview.png
 # busting the build cache). docker/nginx/ IS needed by the runtime stage.
 docker/*.Dockerfile
 docker/README.md
+
+# Avatar pipeline assets are NOT used by the API/web build (the API renders
+# SVG parts authored in apps/api/src/). Excluded to keep the build context
+# small and avoid ~255 MB of unused PNGs/manifests/QA sheets in the image.
+assets/
+scripts/
+# Python venv + version pin (pyenv) are host-only; the images are Node-based.
+.venv/
+.python-version
+# Project memory / agent context, not shipped in images.
+.ai-context/
