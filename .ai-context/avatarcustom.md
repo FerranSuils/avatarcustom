@@ -4,7 +4,7 @@
 Avatar 01 cerrado. **Tarea activa: integrar las 240 piezas PNG de `assets/parts/` como estilo "real"** en la API (`/real/{format}?seed=...`), determinista por seed junto a los 175 estilos SVG existentes.
 
 ## Rutas / repo / entorno
-- Repo: `/home/ferran/avatarcustom` — `master` == `origin/master` en `7cf94d5`, árbol limpio; contenedores `suils-api-1`/`suils-web-1` idénticos a HEAD.
+- Repo: `/home/ferran/avatarcustom` — `master` == `origin/master` en `ae714bf` (estilo `real` integrado y pusheado), árbol limpio; contenedores `suils-api-1`/`suils-web-1` aún en HEAD anterior (7cf94d5).
 - Foto DNI (seed identidad): `/home/ferran/Downloads/dni-images/pasted-image-1.png`.
 - Librería: `assets/parts/<10 categorías>/variant-01..24.png` (240/240, 1024×1024 RGB sin alpha, fondo plano) + `face-template.json` (canvas 864×1152) + manifests + `README.md`.
 - QA: `assets/qa/`. Recompuesta canónica: `assets/avatars/carmen-espanola-01-recomposed.png`.
