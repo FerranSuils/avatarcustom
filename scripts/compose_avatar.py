@@ -2,13 +2,16 @@
 """Compone un avatar combinando seed (foto DNI) + variantes elegidas de la biblioteca.
 
 Estrategia:
-  1) Modo local (PIL): valida anclajes/z-order y produce un preview compositado
-     (útil para QA; la versión fotorrealista final se genera vía agy).
+  1) Modo local (PIL): preview QA compositado. Recorta el fondo opaco de cada
+     pieza (las variantes de agy son 1024x1024 con fondo plano), la escala al
+     tamaño canónico del rostro y la pega anclada según face-template.json.
+     La versión fotorrealista final se genera vía agy (--prompt-only).
   2) Modo agy: imprime el prompt de composición multi-imagen (seed + partes exactas).
 
 Uso:
-  .venv/bin/python scripts/compose_avatar.py --pick eyes=07 nose=03 mouth=12 \
-      [--preview assets/avatars/preview.png] [--prompt-only]
+  .venv/bin/python scripts/compose_avatar.py --pick eyes=07 --pick nose=03 \
+      --pick mouth=12 --preview assets/avatars/preview.png
+  .venv/bin/python scripts/compose_avatar.py --pick eyes=07 --prompt-only
 """
 import argparse
 import json
@@ -18,43 +21,94 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PARTS = ROOT / "assets" / "parts"
 
+# Tamaño de cada pieza como fracción del ancho del lienzo (ancho destino).
+# Alturas derivadas manteniendo el aspecto del bbox recortado.
+SIZE_FRAC = {
+    "eyes": 0.20,        # par completo (ambos ojos, bbox incluye separación)
+    "eyebrows": 0.24,    # par completo
+    "nose": 0.13,
+    "mouth": 0.18,
+    "facial_hair": 0.30, # zona boca+barba
+    "gender": 0.30,      # pieza indicativa (meta)
+    "ears": 0.10,        # una oreja
+    "skin": 0.30,
+    "hair": 0.42,
+    "face_shape": 0.34,
+}
+
 def load_template():
     return json.loads((PARTS / "face-template.json").read_text())
 
-def resolve(cat: str, idx: str) -> Path:
+def resolve(cat: str, idx) -> Path:
     p = PARTS / cat / f"variant-{int(idx):02d}.png"
     if not p.exists():
-        sys.exit(f"[error] falta la variante: {p.relative(ROOT)}")
+        sys.exit(f"[error] falta la variante: {p.relative_to(ROOT)}")
     return p
+
+def crop_content(img):
+    """Recorta el fondo plano: bbox de píxeles que difieren del color de esquina."""
+    from PIL import Image, ImageChops
+    img = img.convert("RGB")
+    bg = Image.new("RGB", img.size, img.getpixel((5, 5)))
+    diff = ImageChops.difference(img, bg).convert("L")
+    mask = diff.point(lambda p: 255 if p > 30 else 0)
+    bbox = mask.getbbox()
+    return img.crop(bbox) if bbox else img
+
+def feathered_rgba(img, feather_frac=0.12):
+    """Convierte un parche opaco en RGBA con alpha difuminado en los bordes.
+
+    El alpha se deriva del propio contenido (mask de diferencia con el fondo)
+    y se suaviza con blur para que el borde del parche se funda con el lienzo
+    en vez de mostrar un rectángulo duro (causa del aspecto de collage).
+    """
+    from PIL import Image, ImageChops, ImageFilter
+    bg = Image.new("RGB", img.size, img.getpixel((5, 5)))
+    diff = ImageChops.difference(img, bg).convert("L")
+    mask = diff.point(lambda p: 255 if p > 30 else 0)
+    # Expande un poco el mask (rellena huecos internos) y lo difumina.
+    feather = max(4, int(feather_frac * min(img.size)))
+    mask = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(feather))
+    out = img.convert("RGBA")
+    out.putalpha(mask)
+    return out
+
+def paste_blend(canvas, img, cx, cy):
+    """Pega un parche RGBA centrado en (cx, cy) con fusión alfa (sin bordes duros)."""
+    x, y = int(cx - img.width / 2), int(cy - img.height / 2)
+    canvas.paste(img, (x, y), img)
 
 def compose_local(picks: dict, out: Path, seed: Path | None) -> None:
     from PIL import Image
     tpl = load_template()
     W, H = tpl["canvas"]["width"], tpl["canvas"]["height"]
-    canvas = Image.new("RGB", (W, H), (24, 24, 28))
+    canvas = Image.new("RGBA", (W, H), (24, 24, 28, 255))
+    if seed:
+        s = Image.open(seed).convert("RGBA")
+        s.thumbnail((W, H), Image.LANCZOS)
+        paste_blend(canvas, s, W / 2, H / 2)
     layers = []
     for cat, idx in picks.items():
-        pos = tpl["parts"].get(cat, {}).get("position")
-        z = tpl["parts"].get(cat, {}).get("z", 3)
-        img = Image.open(resolve(cat, idx)).convert("RGB")
-        # agy genera 1024x1024; se escala al lienzo manteniendo aspecto
-        img.thumbnail((W, H), Image.LANCZOS)
-        layers.append((z, cat, img, pos))
-    # orden por z; las capas "pair" se colocan a izquierda y derecha
-    for z, cat, img, pos in sorted(layers, key=lambda t: t[0]):
+        spec = tpl["parts"].get(cat, {})
+        z = spec.get("z", 3)
+        img = crop_content(Image.open(resolve(cat, idx)))
+        target_w = max(8, int(SIZE_FRAC.get(cat, 0.15) * W))
+        target_h = max(8, int(target_w * img.height / img.width))
+        img = img.resize((target_w, target_h), Image.LANCZOS)
+        img = feathered_rgba(img)
+        layers.append((z, cat, img, spec))
+    for z, cat, img, spec in sorted(layers, key=lambda t: t[0]):
+        pos = spec.get("position", {})
         if isinstance(pos, dict) and "left" in pos:
-            for side in ("left", "right"):
-                cx, cy = pos[side]["cx"] * W, pos[side]["cy"] * H
-                canvas.paste(img, (int(cx - img.width / 2), int(cy - img.height / 2)))
-        elif isinstance(pos, dict):
-            cx, cy = pos["cx"] * W, pos["cy"] * H
-            canvas.paste(img, (int(cx - img.width / 2), int(cy - img.height / 2)))
+            paste_blend(canvas, img, pos["left"]["cx"] * W, pos["left"]["cy"] * H)
+        elif isinstance(pos, dict) and "cx" in pos:
+            paste_blend(canvas, img, pos["cx"] * W, pos["cy"] * H)
+        else:
+            paste_blend(canvas, img, W / 2, H / 2)
     out = out.resolve()
-    if seed:
-        print(f"[info] seed de identidad (referencia para QA visual): {seed}")
     out.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(out)
-    print(f"[ok] preview compuesto {canvas.width}x{canvas.height} -> {out}")
+    canvas.convert("RGB").save(out)
+    print(f"[ok] preview compuesto {canvas.width}x{canvas.height} -> {out} (partes: {', '.join(sorted(picks))})")
 
 def prompt_agy(picks: dict, seed: Path | None) -> str:
     refs = ", ".join(f"{cat}={resolve(cat, idx)}" for cat, idx in sorted(picks.items()))

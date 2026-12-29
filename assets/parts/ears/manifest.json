@@ -1,6 +1,6 @@
 {
   "type": "ears",
-  "count": 0,
+  "count": 24,
   "expected": 24,
   "position": {
     "left": {
@@ -13,5 +13,414 @@
     }
   },
   "z": 2,
-  "variants": []
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 754435
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 553886
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 930591
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 889124
+    },
+    {
+      "file": "variant-05.png",
+      "index": "05",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 782425
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 812368
+    },
+    {
+      "file": "variant-07.png",
+      "index": "07",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 576937
+    },
+    {
+      "file": "variant-08.png",
+      "index": "08",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 697641
+    },
+    {
+      "file": "variant-09.png",
+      "index": "09",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 849934
+    },
+    {
+      "file": "variant-10.png",
+      "index": "10",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 810404
+    },
+    {
+      "file": "variant-11.png",
+      "index": "11",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 800443
+    },
+    {
+      "file": "variant-12.png",
+      "index": "12",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 645776
+    },
+    {
+      "file": "variant-13.png",
+      "index": "13",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 847520
+    },
+    {
+      "file": "variant-14.png",
+      "index": "14",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 822760
+    },
+    {
+      "file": "variant-15.png",
+      "index": "15",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 788167
+    },
+    {
+      "file": "variant-16.png",
+      "index": "16",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 994367
+    },
+    {
+      "file": "variant-17.png",
+      "index": "17",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 842187
+    },
+    {
+      "file": "variant-18.png",
+      "index": "18",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 845872
+    },
+    {
+      "file": "variant-19.png",
+      "index": "19",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 798873
+    },
+    {
+      "file": "variant-20.png",
+      "index": "20",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 972384
+    },
+    {
+      "file": "variant-21.png",
+      "index": "21",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 850911
+    },
+    {
+      "file": "variant-22.png",
+      "index": "22",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 794549
+    },
+    {
+      "file": "variant-23.png",
+      "index": "23",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 873570
+    },
+    {
+      "file": "variant-24.png",
+      "index": "24",
+      "type": "ears",
+      "position": {
+        "left": {
+          "cx": 0.155,
+          "cy": 0.47
+        },
+        "right": {
+          "cx": 0.845,
+          "cy": 0.47
+        }
+      },
+      "z": 2,
+      "bytes": 890166
+    }
+  ]
 }

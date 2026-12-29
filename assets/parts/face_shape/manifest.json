@@ -1,11 +1,276 @@
 {
   "type": "face_shape",
-  "count": 0,
+  "count": 24,
   "expected": 24,
   "position": {
     "cx": 0.5,
     "cy": 0.48
   },
   "z": 0,
-  "variants": []
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 860672
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 889847
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 958433
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 852576
+    },
+    {
+      "file": "variant-05.png",
+      "index": "05",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 662201
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 855497
+    },
+    {
+      "file": "variant-07.png",
+      "index": "07",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 702095
+    },
+    {
+      "file": "variant-08.png",
+      "index": "08",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 801738
+    },
+    {
+      "file": "variant-09.png",
+      "index": "09",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 704255
+    },
+    {
+      "file": "variant-10.png",
+      "index": "10",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 711016
+    },
+    {
+      "file": "variant-11.png",
+      "index": "11",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 714681
+    },
+    {
+      "file": "variant-12.png",
+      "index": "12",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 794869
+    },
+    {
+      "file": "variant-13.png",
+      "index": "13",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 612777
+    },
+    {
+      "file": "variant-14.png",
+      "index": "14",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 771510
+    },
+    {
+      "file": "variant-15.png",
+      "index": "15",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 782733
+    },
+    {
+      "file": "variant-16.png",
+      "index": "16",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 858629
+    },
+    {
+      "file": "variant-17.png",
+      "index": "17",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 865271
+    },
+    {
+      "file": "variant-18.png",
+      "index": "18",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 716748
+    },
+    {
+      "file": "variant-19.png",
+      "index": "19",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 713095
+    },
+    {
+      "file": "variant-20.png",
+      "index": "20",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 704452
+    },
+    {
+      "file": "variant-21.png",
+      "index": "21",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 661634
+    },
+    {
+      "file": "variant-22.png",
+      "index": "22",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 688230
+    },
+    {
+      "file": "variant-23.png",
+      "index": "23",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 682798
+    },
+    {
+      "file": "variant-24.png",
+      "index": "24",
+      "type": "face_shape",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.48
+      },
+      "z": 0,
+      "bytes": 679203
+    }
+  ]
 }

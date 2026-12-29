@@ -1,6 +1,6 @@
 {
   "type": "mouth",
-  "count": 5,
+  "count": 24,
   "expected": 24,
   "position": {
     "cx": 0.5,
@@ -17,7 +17,7 @@
         "cy": 0.67
       },
       "z": 3,
-      "bytes": 832426
+      "bytes": 1142031
     },
     {
       "file": "variant-02.png",
@@ -28,7 +28,7 @@
         "cy": 0.67
       },
       "z": 3,
-      "bytes": 1143210
+      "bytes": 1093228
     },
     {
       "file": "variant-03.png",
@@ -39,7 +39,18 @@
         "cy": 0.67
       },
       "z": 3,
-      "bytes": 1054027
+      "bytes": 1060634
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1004936
     },
     {
       "file": "variant-05.png",
@@ -50,7 +61,7 @@
         "cy": 0.67
       },
       "z": 3,
-      "bytes": 932652
+      "bytes": 1149192
     },
     {
       "file": "variant-06.png",
@@ -61,7 +72,205 @@
         "cy": 0.67
       },
       "z": 3,
-      "bytes": 858274
+      "bytes": 1243246
+    },
+    {
+      "file": "variant-07.png",
+      "index": "07",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1129126
+    },
+    {
+      "file": "variant-08.png",
+      "index": "08",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1162603
+    },
+    {
+      "file": "variant-09.png",
+      "index": "09",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 906571
+    },
+    {
+      "file": "variant-10.png",
+      "index": "10",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 948394
+    },
+    {
+      "file": "variant-11.png",
+      "index": "11",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1074005
+    },
+    {
+      "file": "variant-12.png",
+      "index": "12",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 913037
+    },
+    {
+      "file": "variant-13.png",
+      "index": "13",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 841218
+    },
+    {
+      "file": "variant-14.png",
+      "index": "14",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 851307
+    },
+    {
+      "file": "variant-15.png",
+      "index": "15",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 866564
+    },
+    {
+      "file": "variant-16.png",
+      "index": "16",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 801363
+    },
+    {
+      "file": "variant-17.png",
+      "index": "17",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1193470
+    },
+    {
+      "file": "variant-18.png",
+      "index": "18",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1124764
+    },
+    {
+      "file": "variant-19.png",
+      "index": "19",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1240157
+    },
+    {
+      "file": "variant-20.png",
+      "index": "20",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1256873
+    },
+    {
+      "file": "variant-21.png",
+      "index": "21",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1214454
+    },
+    {
+      "file": "variant-22.png",
+      "index": "22",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 836091
+    },
+    {
+      "file": "variant-23.png",
+      "index": "23",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 814620
+    },
+    {
+      "file": "variant-24.png",
+      "index": "24",
+      "type": "mouth",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.67
+      },
+      "z": 3,
+      "bytes": 1060908
     }
   ]
 }

@@ -1,11 +1,276 @@
 {
   "type": "hair",
-  "count": 0,
+  "count": 24,
   "expected": 24,
   "position": {
     "cx": 0.5,
     "cy": 0.18
   },
   "z": 4,
-  "variants": []
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 757249
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1420885
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1499914
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1093746
+    },
+    {
+      "file": "variant-05.png",
+      "index": "05",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 824901
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 970388
+    },
+    {
+      "file": "variant-07.png",
+      "index": "07",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1121971
+    },
+    {
+      "file": "variant-08.png",
+      "index": "08",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 844595
+    },
+    {
+      "file": "variant-09.png",
+      "index": "09",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1014427
+    },
+    {
+      "file": "variant-10.png",
+      "index": "10",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1167066
+    },
+    {
+      "file": "variant-11.png",
+      "index": "11",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 773886
+    },
+    {
+      "file": "variant-12.png",
+      "index": "12",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 785683
+    },
+    {
+      "file": "variant-13.png",
+      "index": "13",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 934134
+    },
+    {
+      "file": "variant-14.png",
+      "index": "14",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1209170
+    },
+    {
+      "file": "variant-15.png",
+      "index": "15",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1176045
+    },
+    {
+      "file": "variant-16.png",
+      "index": "16",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1102217
+    },
+    {
+      "file": "variant-17.png",
+      "index": "17",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1054535
+    },
+    {
+      "file": "variant-18.png",
+      "index": "18",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1034790
+    },
+    {
+      "file": "variant-19.png",
+      "index": "19",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1087261
+    },
+    {
+      "file": "variant-20.png",
+      "index": "20",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 979354
+    },
+    {
+      "file": "variant-21.png",
+      "index": "21",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1246444
+    },
+    {
+      "file": "variant-22.png",
+      "index": "22",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 969657
+    },
+    {
+      "file": "variant-23.png",
+      "index": "23",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 914560
+    },
+    {
+      "file": "variant-24.png",
+      "index": "24",
+      "type": "hair",
+      "position": {
+        "cx": 0.5,
+        "cy": 0.18
+      },
+      "z": 4,
+      "bytes": 1102009
+    }
+  ]
 }

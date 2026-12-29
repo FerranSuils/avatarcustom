@@ -1,8 +1,201 @@
 {
   "type": "gender",
-  "count": 0,
+  "count": 24,
   "expected": 24,
   "position": null,
   "z": -1,
-  "variants": []
+  "variants": [
+    {
+      "file": "variant-01.png",
+      "index": "01",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 951257
+    },
+    {
+      "file": "variant-02.png",
+      "index": "02",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1060946
+    },
+    {
+      "file": "variant-03.png",
+      "index": "03",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1156373
+    },
+    {
+      "file": "variant-04.png",
+      "index": "04",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1047038
+    },
+    {
+      "file": "variant-05.png",
+      "index": "05",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 973124
+    },
+    {
+      "file": "variant-06.png",
+      "index": "06",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1174780
+    },
+    {
+      "file": "variant-07.png",
+      "index": "07",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1043012
+    },
+    {
+      "file": "variant-08.png",
+      "index": "08",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 904739
+    },
+    {
+      "file": "variant-09.png",
+      "index": "09",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1155218
+    },
+    {
+      "file": "variant-10.png",
+      "index": "10",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1214652
+    },
+    {
+      "file": "variant-11.png",
+      "index": "11",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1319815
+    },
+    {
+      "file": "variant-12.png",
+      "index": "12",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1003368
+    },
+    {
+      "file": "variant-13.png",
+      "index": "13",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1187752
+    },
+    {
+      "file": "variant-14.png",
+      "index": "14",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1278361
+    },
+    {
+      "file": "variant-15.png",
+      "index": "15",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1311057
+    },
+    {
+      "file": "variant-16.png",
+      "index": "16",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1247982
+    },
+    {
+      "file": "variant-17.png",
+      "index": "17",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1245422
+    },
+    {
+      "file": "variant-18.png",
+      "index": "18",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1302098
+    },
+    {
+      "file": "variant-19.png",
+      "index": "19",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1245622
+    },
+    {
+      "file": "variant-20.png",
+      "index": "20",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 990788
+    },
+    {
+      "file": "variant-21.png",
+      "index": "21",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1270990
+    },
+    {
+      "file": "variant-22.png",
+      "index": "22",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1239185
+    },
+    {
+      "file": "variant-23.png",
+      "index": "23",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1277059
+    },
+    {
+      "file": "variant-24.png",
+      "index": "24",
+      "type": "gender",
+      "position": null,
+      "z": -1,
+      "bytes": 1175708
+    }
+  ]
 }
