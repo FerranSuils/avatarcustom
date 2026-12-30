@@ -14,6 +14,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import { styles as CUSTOM } from './custom/index.js';
+import { loadGrokCatalog } from './custom/realCatalog.js';
 
 const HOST = process.env.HOST ?? '0.0.0.0';
 const PORT = Number(process.env.PORT ?? 3000);
@@ -96,6 +97,13 @@ const sendJson = (res, status, obj, opts) =>
 
 /** Renders a Suils style: SVG/JSON natively, raster via resvg + sharp. */
 async function handleAvatar(res, styleName, format, params) {
+  if (format === 'catalog' && styleName === 'real') {
+    const avatars = loadGrokCatalog().map(({ id, file, name, aliases, traits }) => ({
+      id, file, name, aliases, traits,
+    }));
+    return sendJson(res, 200, { count: avatars.length, avatars });
+  }
+
   if (format !== 'svg' && format !== 'json' && !RASTER_FORMATS.has(format)) {
     return sendJson(res, 400, {
       error: `Unknown format "${format}".`,
@@ -115,17 +123,17 @@ async function handleAvatar(res, styleName, format, params) {
 
   try {
     // Optional module hooks: styles whose raster/json output cannot be produced
-    // from a shared SVG (e.g. "real" composites PNG pieces) implement these.
+    // from a shared vector SVG (e.g. "real") implement these.
     if (format !== 'svg' && format !== 'json' && mod.renderRaster) {
-      const buffer = await mod.renderRaster(seed, options);
+      const buffer = await mod.renderRaster(seed, options, format, params);
       return send(res, 200, MIME[format], buffer, { cache: true });
     }
     if (format === 'json' && mod.renderJson) {
-      const traits = await mod.renderJson(seed);
-      return sendJson(res, 200, { style: styleName, seed, options: traits }, { cache: true });
+      const meta = await mod.renderJson(seed, params);
+      return sendJson(res, 200, { style: styleName, seed, options: meta }, { cache: true });
     }
 
-    const svg = mod.render(seed, options);
+    const svg = await mod.render(seed, options, params);
     if (format === 'svg') return send(res, 200, MIME.svg, svg, { cache: true });
     if (format === 'json') {
       return send(res, 200, MIME.json, JSON.stringify({

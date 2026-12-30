@@ -25,6 +25,7 @@ const slugs = [
   'jackolantern', 'gingerbread', 'cupid', 'nutcracker', 'plaguedoctor', 'gargoyle',
   'mecha', 'android', 'ufo', 'hologram', 'glitch', 'vaporwave',
   'timetraveler', 'wastelander', 'bountyhunter', 'spacepirate', 'mothman', 'swamp',
+  'real',
 ] as const;
 
 const nameOverrides: Record<string, string> = {
@@ -37,6 +38,7 @@ const nameOverrides: Record<string, string> = {
   wastelander: 'Wastelander',
   bountyhunter: 'Bounty Hunter',
   spacepirate: 'Space Pirate',
+  real: 'Real',
 };
 
 function displayName(slug: string): string {

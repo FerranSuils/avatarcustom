@@ -40,7 +40,7 @@ export const CUSTOM_STYLES = [
   'jackolantern', 'gingerbread', 'cupid', 'nutcracker', 'plaguedoctor', 'gargoyle',
   'mecha', 'android', 'ufo', 'hologram', 'glitch', 'vaporwave',
   'timetraveler', 'wastelander', 'bountyhunter', 'spacepirate', 'mothman', 'swamp',
-  // photorealistic (PNG piece compositor; raster/json only)
+  // photorealistic (infinite-seed studio DNI portraits + canonical catalog)
   'real',
 ] as const;
 

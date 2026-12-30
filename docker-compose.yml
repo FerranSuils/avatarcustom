@@ -23,12 +23,14 @@ services:
       MAX_SIZE: "${MAX_SIZE:-1024}"
       CACHE_CONTROL_MAX_AGE: "${CACHE_CONTROL_MAX_AGE:-86400}"
       PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-https://avatars.suils.es}"
-      # Directory with the photorealistic PNG pieces (read-only volume below).
+      # Directories with the 240 photorealistic PNG pieces & Grok pregenerated portraits.
       PARTS_DIR: /app/assets/parts
+      AVATARS_DIR: /app/assets/avatars
     volumes:
-      # 240 photorealistic pieces are mounted read-only instead of being
-      # baked into the image (.dockerignore excludes assets/ to keep it light).
+      # Mounted read-only instead of being baked into the image (.dockerignore
+      # excludes assets/ to keep builds small and allow live catalog updates).
       - ./assets/parts:/app/assets/parts:ro
+      - ./assets/avatars:/app/assets/avatars:ro
     expose:
       - "3000"
     healthcheck:

@@ -217,6 +217,6 @@ export const styles = {
   jackolantern, gingerbread, cupid, nutcracker, plaguedoctor, gargoyle,
   mecha, android, ufo, hologram, glitch, vaporwave,
   timetraveler, wastelander, bountyhunter, spacepirate, mothman, swamp,
-  // photorealistic (PNG piece compositor, deterministic by seed)
+  // photorealistic (infinite-seed studio DNI portraits + canonical catalog)
   real,
 };

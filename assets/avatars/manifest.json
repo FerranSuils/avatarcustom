@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "description": "Catálogo de retratos humanos fotorrealistas estilo DNI/estudio sobre fondo blanco limpio (#F7F7F7).",
+  "avatars": [
+    {
+      "id": "carmen-espanola-01",
+      "file": "carmen-espanola-01.png",
+      "name": "Carmen Española 01",
+      "gender": "female",
+      "aliases": ["carmen", "carmen-01", "carmen-espanola", "carmen-espanola-01"]
+    },
+    {
+      "id": "dni-female-01",
+      "file": "dni-female-01.jpg",
+      "name": "Retrato DNI Mujer 01",
+      "gender": "female",
+      "aliases": ["dni-female-01"]
+    },
+    {
+      "id": "dni-female-02",
+      "file": "dni-female-02.jpg",
+      "name": "Retrato DNI Mujer 02",
+      "gender": "female",
+      "aliases": ["dni-female-02"]
+    },
+    {
+      "id": "dni-female-03",
+      "file": "dni-female-03.jpg",
+      "name": "Retrato DNI Mujer 03",
+      "gender": "female",
+      "aliases": ["dni-female-03"]
+    },
+    {
+      "id": "dni-female-04",
+      "file": "dni-female-04.jpg",
+      "name": "Retrato DNI Mujer 04",
+      "gender": "female",
+      "aliases": ["dni-female-04"]
+    },
+    {
+      "id": "dni-female-05",
+      "file": "dni-female-05.jpg",
+      "name": "Retrato DNI Mujer 05",
+      "gender": "female",
+      "aliases": ["dni-female-05"]
+    },
+    {
+      "id": "dni-female-06",
+      "file": "dni-female-06.jpg",
+      "name": "Retrato DNI Mujer 06",
+      "gender": "female",
+      "aliases": ["dni-female-06"]
+    },
+    {
+      "id": "dni-female-07",
+      "file": "dni-female-07.jpg",
+      "name": "Retrato DNI Mujer 07",
+      "gender": "female",
+      "aliases": ["dni-female-07"]
+    },
+    {
+      "id": "dni-female-08",
+      "file": "dni-female-08.jpg",
+      "name": "Retrato DNI Mujer 08",
+      "gender": "female",
+      "aliases": ["dni-female-08"]
+    },
+    {
+      "id": "dni-female-09",
+      "file": "dni-female-09.jpg",
+      "name": "Retrato DNI Mujer 09",
+      "gender": "female",
+      "aliases": ["dni-female-09"]
+    },
+    {
+      "id": "dni-male-01",
+      "file": "dni-male-01.jpg",
+      "name": "Retrato DNI Hombre 01",
+      "gender": "male",
+      "aliases": ["dni-male-01"]
+    },
+    {
+      "id": "dni-male-02",
+      "file": "dni-male-02.jpg",
+      "name": "Retrato DNI Hombre 02",
+      "gender": "male",
+      "aliases": ["dni-male-02"]
+    },
+    {
+      "id": "dni-male-03",
+      "file": "dni-male-03.jpg",
+      "name": "Retrato DNI Hombre 03",
+      "gender": "male",
+      "aliases": ["dni-male-03"]
+    },
+    {
+      "id": "dni-male-04",
+      "file": "dni-male-04.jpg",
+      "name": "Retrato DNI Hombre 04",
+      "gender": "male",
+      "aliases": ["dni-male-04"]
+    },
+    {
+      "id": "dni-male-05",
+      "file": "dni-male-05.jpg",
+      "name": "Retrato DNI Hombre 05",
+      "gender": "male",
+      "aliases": ["dni-male-05"]
+    },
+    {
+      "id": "dni-male-06",
+      "file": "dni-male-06.jpg",
+      "name": "Retrato DNI Hombre 06",
+      "gender": "male",
+      "aliases": ["dni-male-06"]
+    },
+    {
+      "id": "dni-male-07",
+      "file": "dni-male-07.jpg",
+      "name": "Retrato DNI Hombre 07",
+      "gender": "male",
+      "aliases": ["dni-male-07"]
+    },
+    {
+      "id": "dni-male-08",
+      "file": "dni-male-08.jpg",
+      "name": "Retrato DNI Hombre 08",
+      "gender": "male",
+      "aliases": ["dni-male-08"]
+    },
+    {
+      "id": "dni-male-09",
+      "file": "dni-male-09.jpg",
+      "name": "Retrato DNI Hombre 09",
+      "gender": "male",
+      "aliases": ["dni-male-09"]
+    },
+    {
+      "id": "carmen-espanola-01-recomposed",
+      "file": "carmen-espanola-01-recomposed.png",
+      "name": "Carmen Española 01 (Grok Studio Gray)",
+      "gender": "female",
+      "hidden": true,
+      "aliases": ["carmen-recomposed"]
+    }
+  ]
+}
