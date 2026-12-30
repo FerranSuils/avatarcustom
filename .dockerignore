@@ -24,5 +24,7 @@ scripts/
 # Python venv + version pin (pyenv) are host-only; the images are Node-based.
 .venv/
 .python-version
-# Project memory / agent context, not shipped in images.
+# Project memory / agent context & planning docs, not shipped in images.
 .ai-context/
+PLAN-*.md
+docs/plan-ejemplos/
