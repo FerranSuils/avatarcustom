@@ -4,19 +4,19 @@
 
 ---
 
-## 1. Cambio prioritario: `anime` → `anime-basic` y nuevo `anime` actual
+## 1. Cambios prioritarios: `anime` → `anime-basic` y `furry` → `furry-basic`
 
-El estilo `anime` actual (`apps/api/src/custom/anime.js`, 195 líneas) utiliza el mismo contorno grueso y cabeza redonda que el resto de estilos cartoon (`suils`, `kawaii`, `baker`, etc.), por lo que no transmite estética de anime actual.
+Tanto `anime` (`apps/api/src/custom/anime.js`, 195 líneas) como `furry` (`apps/api/src/custom/furry.js`, 234 líneas) utilizan el mismo contorno grueso (`4px`) y cabeza ovalada redonda que el resto de estilos cartoon (`suils`, `kawaii`, `baker`, etc.), por lo que no representan el nivel visual del anime ni del arte furry actual.
 
 ### Migración propuesta (Fase 0)
 | Acción | Antes | Después |
 | --- | --- | --- |
-| Renombrar módulo SVG actual | `apps/api/src/custom/anime.js` | `apps/api/src/custom/anime-basic.js` |
-| Registrar en API | `styles.anime` | `styles['anime-basic']` |
-| Registrar en Editor (`styles.ts`) y Docs (`StyleCustomList.vue`) | `'anime'` | `'anime-basic'` |
-| Nuevo estilo insignia | *(no existe)* | `anime` (anime TV actual, detallado) |
+| Renombrar módulo anime actual | `apps/api/src/custom/anime.js` | `apps/api/src/custom/anime-basic.js` (`styles['anime-basic']`) |
+| Renombrar módulo furry actual | `apps/api/src/custom/furry.js` | `apps/api/src/custom/furry-basic.js` (`styles['furry-basic']`) |
+| Registrar en Editor (`styles.ts`) y Docs (`StyleCustomList.vue`) | `'anime'`, `'furry'` | `'anime-basic'`, `'furry-basic'` |
+| Nuevos estilos insignia | *(no existen)* | `anime` (anime TV actual) y `furry` (anthro/furry ilustrado actual) |
 
-> **Compatibilidad opcional:** en `server.js` puede mantenerse `?style=anime&legacy=1` o documentar el cambio en el catálogo para clientes que quieran seguir usando la versión simple en `/anime-basic/svg?seed=...`.
+> **Compatibilidad opcional:** en `server.js` puede mantenerse `?style=anime&legacy=1` / `?style=furry&legacy=1` o documentar el cambio en el catálogo para clientes que prefieran las versiones simples en `/anime-basic/svg?seed=...` y `/furry-basic/svg?seed=...`.
 
 ### Anatomía del nuevo estilo `anime` (vs. `anime-basic`)
 | Rasgo | `anime-basic` (actual) | `anime` (nuevo moderno) |
@@ -106,9 +106,38 @@ Nuestro motor actual en `apps/api/src/custom/realSynthesizer.js` ya demuestra qu
 
 ---
 
+### 2.5 Familia Furry & Anthro (`furry-basic` + nuevo `furry` y sub-estilos)
+
+Frente al `furry-basic` actual (un círculo plano con orejas), el nuevo ecosistema **Furry** se basa en la diversidad real de especies, pelajes, mechones de color, marcas faciales, cuernos y acabados (ilustración digital, badge *toony*, *kemono* japonés y foto de *fursuit* de convención):
+
+| Slug | Estilo / Especie | Referencia visual (inspirada en tu captura) | Técnica | Prioridad |
+| --- | --- | --- | --- | --- |
+| `furry-basic` | Furry simple actual (renombrado) | Óvalo redondo con orejas planas y contorno `4px` | SVG v2 (Capa A) | P0 |
+| `furry` | **Furry Anthro Moderno** (flagship) | Ilustración digital pulida de lobo/zorro/canino/felino antropomórfico: hocico con volumen, mechones en mejillas y cuello, flequillo de color, ojos expresivos multicapa y *cel shading* suave | Capa B / SVG v2 avanzado | P0 |
+| `furry-wolf` | **Lobo / Husky Clásico** | Pelaje gris/negro/blanco, ojos verdes o ámbar intensos, marcas simétricas, collar o camisa de cuadros | Capa B | P0 |
+| `furry-cat` | **Felino / Tuxedo Anthro** | Gato estilizado bicolor (p. ej. blanco y negro) con mechón eléctrico azul/rosa, trufa rosada, collar con cascabel | Capa B | P1 |
+| `furry-sparkledog` | **Sparkledog / Neón Festival** | Canino o zorro cian/morado/neón con manchas vibrantes, ojos grandes intensos y sonrisa abierta | Capa B | P1 |
+| `furry-dragon` | **Dragón / Híbrido Peludo** | Híbrido dragón-perro rojo/blanco/azul con pequeños cuernos, manchas faciales y orejas peludas | Capa B | P1 |
+| `furry-hyena` | **Híbrido Colorido (Hiena/Ciervo)** | Pelaje verde lima/crema/marrón con rayas, cresta rosa vibrante, orejas redondeadas y cuernos cortos | Capa B | P2 |
+| `furry-kemono` | **Kemono (Anime-Furry Japonés)** | Rasgos redondeados pastel (blanco/celeste), ojos anime enormes con brillo, hocico corto y colmillito | Capa B | P0 |
+| `furry-toony` | **Toony Convention Badge** | Estilo clásico de *badge* de convención occidental: línea expresiva gruesa, colores vivos (plata/azul real) y trufa grande | SVG v2 / Capa B | P1 |
+| `furry-fursuit` | **Fursuit Realista (Foto de Estudio)** | Fotografía realista de cabeza de *fursuit* de peluche de alta calidad (textura de pelo sintético real, ojos de malla brillantes) sobre fondo limpio | Capa B | P2 |
+
+#### Anatomía del nuevo estilo `furry` (vs. `furry-basic`)
+| Rasgo | `furry-basic` (actual) | `furry` (nuevo moderno) |
+| --- | --- | --- |
+| Silueta facial | Óvalo humano plano con orejas encima | Hocico/bozal con volumen, pómulos peludos (*cheek tufts*), cuello ancho peludo (*neck ruff*) y mandíbula según especie |
+| Pelaje / marcas | 1 color sólido plano | Base + abdomen/hocico crema + máscara ocular + manchas/rayas + mechón frontal teñido |
+| Orejas / cuernos | Triángulos/óvalos simples | Orejas peludas con mechón interno, muescas opcionales, piercings o cuernos (dragón/híbrido) |
+| Ojos y trufa | Círculo negro plano | Ojos expresivos multicapa con degradado, pestañas/cejas marcadas y trufa tridimensional con brillo |
+| Vestuario / extras | Sin ropa | Camisas de cuadros, sudaderas, pañuelos, collares con cascabel o *badge* de convención |
+
+---
+
 ## 3. Ejemplos visuales de referencia
 
 ![Ejemplos de Anime Moderno y Manga](docs/plan-ejemplos/ejemplos-anime-moderno.jpg)
+![Ejemplos de Furry y Anthro](docs/plan-ejemplos/ejemplos-furry.jpg)
 ![Ejemplos de Dibujo e Ilustración](docs/plan-ejemplos/ejemplos-dibujo-ilustracion.jpg)
 ![Ejemplos 3D, Craft y Gaming](docs/plan-ejemplos/ejemplos-3d-gaming.jpg)
 ![Ejemplos de Variantes Real](docs/plan-ejemplos/ejemplos-real-variantes.jpg)
@@ -155,6 +184,14 @@ https://avatars.suils.es/manga-bw/png?seed=Pol&size=512
 https://avatars.suils.es/watercolor/png?seed=Aneka&size=512
 https://avatars.suils.es/pixel-hd/png?seed=Milo&size=256
 https://avatars.suils.es/pop-art/png?seed=Carmen&size=512
+
+# Variantes Furry
+https://avatars.suils.es/furry-basic/svg?seed=Suils
+https://avatars.suils.es/furry/png?seed=Suils&size=512
+https://avatars.suils.es/furry-wolf/png?seed=Ferran&size=512
+https://avatars.suils.es/furry-kemono/svg?seed=Luna
+https://avatars.suils.es/furry-sparkledog/png?seed=Aneka&size=512
+https://avatars.suils.es/furry-fursuit/png?seed=Pol&size=512
 
 # Variantes Real
 https://avatars.suils.es/real/svg?seed=Ferran
@@ -218,7 +255,29 @@ https://avatars.suils.es/real-corp/png?seed=Suils&aspect=3:4
 </g>
 ```
 
-### 5.4 Plantilla de prompt para `scripts/gen_catalog_grok.py` (nuevos bancos anime/3D)
+### 5.5 Ejemplo JSON de traits para el nuevo `furry`
+```json
+{
+  "style": "furry",
+  "seed": "Suils",
+  "options": {
+    "source": "furry-synth-v1",
+    "species": "wolf",
+    "substyle": "modern-anthro",
+    "furPrimary": "#6b7280",
+    "furSecondary": "#f3f4f6",
+    "tuftColor": "#2563eb",
+    "eyeColor": "#22c55e",
+    "noseStyle": "canine-glossy",
+    "markings": "husky-mask-and-cheeks",
+    "horns": "none",
+    "accessory": "red-plaid-shirt-or-bell-collar",
+    "expression": "friendly-open-smile"
+  }
+}
+```
+
+### 5.6 Plantilla de prompt para `scripts/gen_catalog_grok.py` (nuevos bancos anime/furry/3D)
 ```text
 Generate a single cohesive modern Japanese {substyle} anime head-and-shoulders avatar
 portrait (864x1152 PNG, 3:4 aspect, clean {bg_desc} background, crisp frontal facing
@@ -234,11 +293,11 @@ halo sheen, crisp 2-tone cel shading, original character ({gender}, {age}, {hair
 
 | Fase | Entregables | Esfuerzo estimado | Impacto visual |
 | --- | --- | --- | --- |
-| **Fase 0 — Renombrado** | Mover `anime.js` → `anime-basic.js`; actualizar `index.js`, `styles.ts`, `StyleCustomList.vue` y docs | Bajo (30 min) | Orden inmediato |
+| **Fase 0 — Renombrado** | Mover `anime.js` → `anime-basic.js` y `furry.js` → `furry-basic.js`; actualizar `index.js`, `styles.ts`, `StyleCustomList.vue` y docs | Bajo (30 min) | Orden inmediato |
 | **Fase 1 — Filtros Capa C (ganancia rápida)** | Crear `apps/api/src/custom/filters.js` y publicar `real-bw`, `real-studio-color`, `real-duotone`, `pop-art`, `pixel-hd`, `synthwave-portrait`, `sketch-pencil`, `charcoal`, `risograph` | Bajo–Medio (1 sesión) | **+9 estilos distintos al instante** sobre el motor actual |
-| **Fase 2 — Nuevo Anime actual (P0)** | Generar bancos base originales (`anime`, `anime-shonen`, `anime-isekai`, `anime-romcom`) + `manga-bw` + `anime-retro90s` + `mascot-kawaii` (SVG v2) | Medio (2–3 sesiones) | Salto enorme frente al `anime-basic` actual |
-| **Fase 3 — Expansión Anime & Dibujo** | Añadir `anime-classic`, `anime-idol`, `anime-seinen`, `anime-mystery`, `donghua`, `watercolor`, `comic-western`, `editorial-flat`, `chibi-modern`, `low-poly` | Medio–Alto | Cobertura completa de dibujo/anime |
-| **Fase 4 — 3D / Real++ y Categorías en UI** | Añadir `3d-stylized`, `claymation`, `vinyl-toy`, `real-corp`, `real-outdoor`, `real-neon`, ampliar `real` a **60+ retratos** y añadir pestañas de filtro por categoría (`Todos`, `Real`, `Anime`, `Dibujo`, `3D/Gaming`, `Chibi`) en portada y `/editor/` | Medio | Experiencia profesional en `avatars.suils.es` |
+| **Fase 2 — Nuevo Anime & Furry actuales (P0)** | Generar bancos base originales (`anime`, `anime-shonen`, `anime-isekai`, `anime-romcom`, `furry`, `furry-wolf`, `furry-kemono`) + `manga-bw` + `anime-retro90s` + `mascot-kawaii` | Medio (2–3 sesiones) | Salto enorme frente a `anime-basic` y `furry-basic` |
+| **Fase 3 — Expansión Anime, Furry & Dibujo** | Añadir `anime-classic`, `anime-idol`, `anime-seinen`, `anime-mystery`, `donghua`, `furry-cat`, `furry-sparkledog`, `furry-dragon`, `furry-hyena`, `furry-toony`, `furry-fursuit`, `watercolor`, `comic-western`, `editorial-flat`, `chibi-modern`, `low-poly` | Medio–Alto | Cobertura completa de dibujo/anime/furry |
+| **Fase 4 — 3D / Real++ y Categorías en UI** | Añadir `3d-stylized`, `claymation`, `vinyl-toy`, `real-corp`, `real-outdoor`, `real-neon`, ampliar `real` a **60+ retratos** y añadir pestañas de filtro por categoría (`Todos`, `Real`, `Anime`, `Furry`, `Dibujo`, `3D/Gaming`, `Chibi`) en portada y `/editor/` | Medio | Experiencia profesional en `avatars.suils.es` |
 
 ---
 
